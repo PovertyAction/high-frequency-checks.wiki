@@ -1,6 +1,6 @@
 [[[http://www.poverty-action.org/sites/default/files/poverty_action_logo.jpg]]](http://www.poverty-action.org/)
 
-# high frequency checks
+## high frequency checks
 
 - [[Home]] 
 - [[Background]] 
@@ -8,6 +8,6 @@
 - [[Examples]] 
 - [[Exercises]] 
 
-# help
+### help
 
 - [[Chatter]]
