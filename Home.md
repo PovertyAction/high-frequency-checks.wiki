@@ -37,6 +37,10 @@ net from "C:/directory/to/ado/"
 - [exercise](https://github.com/PovertyAction/high-frequency-checks/tree/master/exercises) - this folder contains an example exercise
 - [xlsx](https://github.com/PovertyAction/high-frequency-checks/tree/master/xlsx) - this folder contains blank `xlsx` forms with HFC formatting
 - `master_check.do`
+- `hfc_inputs.xlsx`
+- `hfc_enumerators.xlsx`
+- `hfc_replacements.xlsx`
+- `hfc_outputs.xlsx`
 
 ```Stata
 doedit master_check.do
