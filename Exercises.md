@@ -8,4 +8,12 @@ We will be working with the `survey_data.dta` data set. This data is adapted fro
 
 # Instructions
 
-### Section 1: 
+### Section 1: Template Overview
+
+1. Open Stata and navigate to the *high-frequency-checks* folder. You can use the `cd` command, e.g.
+
+```Stata
+cd "C:/your/directory/path/here/high-frequency-checks"
+```
+
+2. The 
