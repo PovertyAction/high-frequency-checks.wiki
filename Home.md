@@ -38,5 +38,5 @@ do master_check.do
 ## Contributing
 
 ```
-git clone https://github.com/PovertyAction/high-frequency-checks/
+git clone https://github.com/PovertyAction/high-frequency-checks.git
 ```
