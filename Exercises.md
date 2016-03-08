@@ -20,8 +20,9 @@ We will be working with the `survey_data.dta` data set. This data is adapted fro
 
 2. Now that we're in the proper directory. Let's take a look at the files in the template. You can either use the file browser or simply type `ls` in the command window. Note the following files:
     - **`hfc_inputs.xlsx`** - this is the input Excel file; inside you'll find a convenient form for configuring the HFC commands.
-    - `hfc_replacements.xlsx` - the is the replacement Excel file; it is a running list of edits/corrections based on HFC outputs; these replacements can be automatically added to your workflow using `readreplace`.
-    - `hfc_outputs.xlsx` - this is the output Excel file; all check violations will be listed here after running `master_check.do`.
-    - `hfc_enumerators.xlsx` - this is the enumerator dashboard file; it contains summary survey statistics by enumerator and can be useful for field management/incentives.
-    - `master_check.do` - this is the master do-file; it reads the inputs, makes any replacements, runs the HFC checks, outputs violations and produces the dashboard.
+    - **`hfc_replacements.xlsx`** - the is the replacement Excel file; it is a running list of edits/corrections based on HFC outputs; these replacements can be automatically added to your workflow using `readreplace`.
+    - **`hfc_outputs.xlsx`** - this is the output Excel file; all check violations will be listed here after running `master_check.do`.
+    - **`hfc_enumerators.xlsx`** - this is the enumerator dashboard file; it contains summary survey statistics by enumerator and can be useful for field management/incentives.
+    - **`master_check.do`** - this is the master do-file; it reads the inputs, makes any replacements, runs the HFC checks, outputs violations and produces the dashboard.
 
+3. Open the `hfc_inputs.xlsx` file.
