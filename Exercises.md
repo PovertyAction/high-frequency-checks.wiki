@@ -38,10 +38,15 @@ We will be working with the `survey_data.dta` data set. This data is adapted fro
     - **`hfc_enumerators.xlsx`** - this is the enumerator dashboard file; it contains summary survey statistics by enumerator and can be useful for field management/incentives.
     - **`master_check.do`** - this is the master do-file; it reads the inputs, makes any replacements, runs the HFC checks, outputs violations and produces the dashboard.
 
-3. Open the `hfc_inputs.xlsx` file. 
+3. Open the `master_check.do` file:
+    ```Stata
+    doedit master_check.do
+    ```
 
 ### Section 2: Configure the Inputs
 
+1. Open the `hfc_inputs.xlsx` file in Excel. 
+2. 
 ### Section 3: Run the HFCs
 
 ### Section 4: Review the Output
@@ -49,3 +54,5 @@ We will be working with the `survey_data.dta` data set. This data is adapted fro
 ### Section 5: Make Replacements
 
 ### Section 6: Re-run the HFCs
+
+# Discussion
