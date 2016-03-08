@@ -27,5 +27,13 @@ net from "C:/directory/to/ado/"
 
 ## Getting Started
 
+```Stata
+doedit master_check.do
+```
+
+```Stata
+do master_check.do
+```
+
 
 ## Contributing
