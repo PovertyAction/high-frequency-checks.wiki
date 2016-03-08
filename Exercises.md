@@ -4,7 +4,15 @@ This exercise is intended to familiarize you with the `high-frequency-check` tem
 In order to complete the exercise you will need to have Stata 13.0 or higher. You will also need to have the `ipacheck.pkg` package installed (for help see the [installation](Home#installation) page) and both `readreplace` and `cfout`.
 
 # Background
-High frequency checks 
+A **high-frequency check** is a check of some element of the data collection process, completed on a regular basis as new data comes in. At IPA/J-PAL, high-frequency checks are typically implemented in Stata, after the data flow1 is complete. High-frequency checks can provide information about any of the following elements of data collection: 
+  1. The quality of the data 
+  2. Enumerator performance 
+  3. The DDC survey program (are there programming errors?) 
+  4. The data flow (are there systemic flaws?) 
+
+Given how much information they can provide about the quality of the data collection, high-frequency checks are one of the major benefits of DDC. It’s hard to overstate how important these
+checks are. High-frequency checks are different from DDC logic checks,2 which are programmed into the DDC survey program and not in Stata. Typically, high-frequency checks are checks that can’t be
+implemented in a DDC program. For instance, while DDC logic checks are restrictions on a field or the relationship between fields within a survey, high-frequency checks often check trends acrosssurveys. 
 
  1. Check that all interviews were completed
  2. Check that there are no duplicate observations
