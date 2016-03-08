@@ -2,6 +2,8 @@ Welcome to the **high-frequency-checks** wiki! These Stata templates are designe
 
 ## Resources 
 
+----
+
 ## Software Requirements
 
 The **high-frequency-check** templates make extensive use of Stata's excellent Excel modules in order to create outputs that are easy to use and disseminate. Unfortunately, these features are only available in Stata 13.0 or later. Therefore, the user *must have Stata 13.0 or later* installed on their machine prior to running the **high-frequency-check** templates. IPA employees with older versions of Stata *should contact IT* for access to a newer version.
