@@ -10,4 +10,4 @@
 
 ### Help
 
-- [[Chatter]](https://poverty-action.my.salesforce.com)
+- [[[Chatter]]](https://poverty-action.my.salesforce.com)
