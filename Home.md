@@ -35,5 +35,8 @@ doedit master_check.do
 do master_check.do
 ```
 
-
 ## Contributing
+
+```Stata
+git clone https://github.com/PovertyAction/high-frequency-checks/
+```
