@@ -32,11 +32,11 @@ net from "C:/directory/to/ado/"
 
 ## Getting Started
 
--[ado]
--[docs]
--[exercise]
--[xlsx]
--`master_check.do`
+- [ado]
+- [docs]
+- [exercise]
+- [xlsx]
+- `master_check.do`
 
 ```Stata
 doedit master_check.do
