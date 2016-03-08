@@ -7,6 +7,7 @@
 - [[Courses]]
 - [[Examples]] 
 - [[Exercises]] 
+- [[Video]]
 
 ### Help
 
