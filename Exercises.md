@@ -4,6 +4,19 @@ This exercise is intended to familiarize you with the `high-frequency-check` tem
 In order to complete the exercise you will need to have Stata 13.0 or higher. You will also need to have the `ipacheck.pkg` package installed (for help see the [installation](Home#installation) page) and both `readreplace` and `cfout`.
 
 # Background
+High frequency checks 
+
+ 1. Check that all interviews were completed
+ 2. Check that there are no duplicate observations
+ 3. Check that all surveys have consent
+ 4. Check that certain critical variables have no missing values
+ 5. Check that follow up record ids match original
+ 6. Check skip patterns and constraints
+ 7. Check that no variable has all missing values
+ 8. Check hard/soft constraints
+ 9. Check specify other vars for items that can be included
+ 10. Check that date values fall within survey range
+ 11. Check that there are no outliers for unconstrained vars
 
 # The Data 
 We will be working with the `survey_data.dta` data set. This data is adapted from a baseline survey in Zambia. The data were collected using SurveyCTO and imported to Stata using `odkmeta`. All PII have been removed and the gps points have been anonymized. Open the data set in Stata and take a moment to familiarize yourself with the variables. 
@@ -25,4 +38,4 @@ We will be working with the `survey_data.dta` data set. This data is adapted fro
     - **`hfc_enumerators.xlsx`** - this is the enumerator dashboard file; it contains summary survey statistics by enumerator and can be useful for field management/incentives.
     - **`master_check.do`** - this is the master do-file; it reads the inputs, makes any replacements, runs the HFC checks, outputs violations and produces the dashboard.
 
-3. Open the `hfc_inputs.xlsx` file.
+3. Open the `hfc_inputs.xlsx` file. 
