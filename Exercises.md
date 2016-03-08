@@ -16,4 +16,10 @@ We will be working with the `survey_data.dta` data set. This data is adapted fro
     cd "C:/your/directory/path/here/high-frequency-checks"
     ```
 
-2. Now that we're in the proper directory. Let's take a look at the files in the template. You can either use the file browser or simply type `ls` in the command window. You'll see the 
+2. Now that we're in the proper directory. Let's take a look at the files in the template. You can either use the file browser or simply type `ls` in the command window. Note the following files:
+    - `hfc_inputs.xlsx` - this is the input file 
+    - `hfc_replacements.xlsx`
+    - `hfc_outputs.xlsx`
+    - `hfc_enumerators.xlsx`
+    - `master_check.do`
+
