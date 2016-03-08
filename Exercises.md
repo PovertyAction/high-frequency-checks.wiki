@@ -14,7 +14,7 @@ Given how much information they can provide about the quality of the data collec
 checks are. High-frequency checks are different from DDC logic checks,2 which are programmed into the DDC survey program and not in Stata. Typically, high-frequency checks are checks that can’t be
 implemented in a DDC program. For instance, while DDC logic checks are restrictions on a field or the relationship between fields within a survey, high-frequency checks often check trends across surveys. 
 
-
+### Daily logic checks
  1. Check that all interviews were completed
  2. Check that there are no duplicate observations
  3. Check that all surveys have consent
@@ -26,6 +26,10 @@ implemented in a DDC program. For instance, while DDC logic checks are restricti
  9. Check specify other vars for items that can be included
  10. Check that date values fall within survey range
  11. Check that there are no outliers for unconstrained vars
+
+### Enumerator checks (dashboard)
+
+### Research checks (dashboard)
 
 # The Data 
 We will be working with the `survey_data.dta` data set. This data is adapted from a baseline survey in Zambia. The data were collected using SurveyCTO and imported to Stata using `odkmeta`. All PII have been removed and the gps points have been anonymized. Open the data set in Stata and take a moment to familiarize yourself with the variables. 
