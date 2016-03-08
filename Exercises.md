@@ -10,10 +10,10 @@ We will be working with the `survey_data.dta` data set. This data is adapted fro
 
 ### Section 1: Template Overview
 
-1. Open Stata and navigate to the *high-frequency-checks* folder. You can use the `cd` command, e.g.
+1. Open Stata and navigate to the **high-frequency-checks** folder. You can use the `cd` command, e.g.
 
-```Stata
-cd "C:/your/directory/path/here/high-frequency-checks"
-```
+    ```Stata
+    cd "C:/your/directory/path/here/high-frequency-checks"
+    ```
 
-2. The 
+2. Now that we're in the proper directory. Let's take a look at the files in the template. You can either use the file browser or simply type `ls` in the command window. You'll see the 
