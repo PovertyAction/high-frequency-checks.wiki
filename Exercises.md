@@ -1,7 +1,7 @@
 **Note:** This exercise is intended to familiarize you with the `high-frequency-check` templates. All files (except for installations) are located [here](https://github.com/PovertyAction/high-frequency-checks/tree/master/exercise) in the `exercise` folder in the root directory.
 
 ---
-Jump to: [Installation](#installation) - [Background](#background) - [The Data](#the-data) - [Instructions](#instructions)
+Jump to: [Installation](#installation) - [Background](#background) - [The Data](#the-data) - [Instructions](#instructions) - [Discussion](#discussion)
 
 # Installation
 In order to complete the exercise you will need to have Stata 13.0 or higher. You will also need to have the `ipacheck.pkg` package installed (for help see the [installation](Home#installation) page) and both `readreplace` and `cfout`.
