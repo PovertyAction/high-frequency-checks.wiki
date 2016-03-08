@@ -32,10 +32,10 @@ net from "C:/directory/to/ado/"
 
 ## Getting Started
 
-- [ado]
-- [docs]
-- [exercise]
-- [xlsx]
+- [ado](https://github.com/PovertyAction/high-frequency-checks/tree/master/ado)
+- [docs](https://github.com/PovertyAction/high-frequency-checks/tree/master/docs)
+- [exercise](https://github.com/PovertyAction/high-frequency-checks/tree/master/exercises)
+- [xlsx](https://github.com/PovertyAction/high-frequency-checks/tree/master/xlsx)
 - `master_check.do`
 
 ```Stata
