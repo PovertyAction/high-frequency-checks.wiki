@@ -39,3 +39,13 @@ We will be working with the `survey_data.dta` data set. This data is adapted fro
     - **`master_check.do`** - this is the master do-file; it reads the inputs, makes any replacements, runs the HFC checks, outputs violations and produces the dashboard.
 
 3. Open the `hfc_inputs.xlsx` file. 
+
+### Section 2: Configure the Inputs
+
+### Section 3: Run the HFCs
+
+### Section 4: Review the Output
+
+### Section 5: Make Replacements
+
+### Section 6: Re-run the HFCs
