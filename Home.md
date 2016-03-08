@@ -30,6 +30,13 @@ net install ipacheck, all replace from("C:/directory/to/ado/")
 net from "C:/directory/to/ado/"
 ```
 
+The templates also rely on two other IPA Stata commands: `cfout` and `readreplace`. These can be installed in the Stata command window using `ssc`, i.e.
+
+```Stata
+ssc install cfout
+ssc install readreplace
+```
+
 ## Getting Started
 
 - [ado](https://github.com/PovertyAction/high-frequency-checks/tree/master/ado) - this folder contains Stata commands source code
