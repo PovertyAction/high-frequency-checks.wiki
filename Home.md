@@ -3,6 +3,7 @@ Welcome to the **high-frequency-checks** wiki! These Stata templates are designe
 ## Resources 
 
 ----
+Jump to: [Software Requirements](#software-requirements) - [Installation](#installation) - [Getting Started](#getting-started) - [Contributing](#contributing)
 
 ## Software Requirements
 
