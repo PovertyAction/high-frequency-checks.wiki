@@ -46,7 +46,9 @@ We will be working with the `survey_data.dta` data set. This data is adapted fro
 ### Section 2: Configure the Inputs
 
 1. Open the `hfc_inputs.xlsx` file in Excel. 
-2. 
+2. Open the `1. incomplete` sheet...
+3. Open the `2. dups` sheet...
+
 ### Section 3: Run the HFCs
 
 ### Section 4: Review the Output
