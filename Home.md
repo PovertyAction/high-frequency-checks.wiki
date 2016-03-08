@@ -32,10 +32,10 @@ net from "C:/directory/to/ado/"
 
 ## Getting Started
 
-- [ado](https://github.com/PovertyAction/high-frequency-checks/tree/master/ado)
-- [docs](https://github.com/PovertyAction/high-frequency-checks/tree/master/docs)
-- [exercise](https://github.com/PovertyAction/high-frequency-checks/tree/master/exercises)
-- [xlsx](https://github.com/PovertyAction/high-frequency-checks/tree/master/xlsx)
+- [ado](https://github.com/PovertyAction/high-frequency-checks/tree/master/ado) - this folder contains Stata commands source code
+- [docs](https://github.com/PovertyAction/high-frequency-checks/tree/master/docs) - this folder contains software documentation
+- [exercise](https://github.com/PovertyAction/high-frequency-checks/tree/master/exercises) - this folder contains an example exercise
+- [xlsx](https://github.com/PovertyAction/high-frequency-checks/tree/master/xlsx) - this folder contains blank `xlsx` forms with HFC formatting
 - `master_check.do`
 
 ```Stata
