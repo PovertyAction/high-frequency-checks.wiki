@@ -8,6 +8,6 @@
 - [[Examples]] 
 - [[Exercises]] 
 
-### help
+### Help
 
 - [[Chatter]]
