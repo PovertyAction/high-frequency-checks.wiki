@@ -28,8 +28,20 @@ implemented in a DDC program. For instance, while DDC logic checks are restricti
  11. Check that there are no outliers for unconstrained vars
 
 ### Enumerator checks (dashboard)
+ 1. Check the percentage of “don’t know” and “refusal” values for each variable by enumerator
+ 2. Check the percentage giving each answer for key filter questions by enumerator
+ 3. Check the percentage of survey refusals by enumerator
+ 4. Check the number of surveys per day by enumerator
+ 5. Check average interview duration by enumerator
+ 6. Check the duration of consent by enumerator
+ 7. Check the duration of other (anthropometrics, games, etc)
 
 ### Research checks (dashboard)
+ 1. Survey progress towards recruitment goals.
+ 2. Summary of key research variables.
+ 3. Two way summaries of survey variables by demographic/geographic characteristics.
+ 4. Refusal/not found rates by treatment status.
+ 5. Maps/GIS
 
 # The Data 
 We will be working with the `survey_data.dta` data set. This data is adapted from a baseline survey in Zambia. The data were collected using SurveyCTO and imported to Stata using `odkmeta`. All PII have been removed and the gps points have been anonymized. Open the data set in Stata and take a moment to familiarize yourself with the variables. 
