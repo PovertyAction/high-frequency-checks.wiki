@@ -148,7 +148,7 @@ do master_check.do
 ### Section 5: Make Replacements
 1. Open the `hfc_replacements.xlsx` workbook and read the help boxes. This file is used to make batch corrections/edits to the survey data set based on errors or violations found via the HFC template. You may notice that it has the same column headings as the output file... this is by design. You can copy output violations directly into the replacement file and make corrections by updating the `newvalue` column if/when a solution is discovered after consultation with the field team.
 
-2. After communicating the output of the HFCs with your field teams you discover that several values of the `salary` variable that were caught by the constraint and outlier checks were incorrectly input. Back check data confirms that the enumerator entered an extra zero. **To update the survey data enter the corrections below in the replacements file.**
+2. After communicating the output of the HFCs with your field teams you discover that several values of the `salary` variable that were caught by the constraint and outlier checks were incorrectly input. Back check data confirms that the enumerator entered an extra zero. **To update the survey data enter the corrections below in the replacements file. Don't forget you can copy and paste the first columns from the constraints sheet of the output file.**
 
     id  | enumerator | variable	 | label | value | message | notes | drop | newvalue
     --- | ---------- | --------- | ----- | ----- | ------- | ----- | ---- | --------
@@ -159,11 +159,19 @@ do master_check.do
    1612 |  35	     | salary	 | ... | 13000 | ... |  |  | 1300
    1671 |  34	     | salary	 | ... | 12000 | ... |  |  | 1200
 
-3. Open the `master_check.do` file and scroll down to the replacements section. You'll notice the following line is currently commented out. 
+3. Open the `master_check.do` file and scroll down to the replacements section. You'll notice the following line is currently commented out.
 
    ```Stata
-   
+   /*
+   readreplace using "hfc_replacements.xlsx", ///
+    id("id") ///
+	variable("variable") ///
+	value("newvalue") ///
+	excel ///
+	import(firstrow)
+   */
    ```
+This line makes the replacements in the `hfc_replacements.xlsx` file by calling the `readreplace command`. Uncomment these lines so that the replacements in item 2. can be made by removing `/*` and `*/` lines.
 
 ### Section 6: Re-run the HFCs
 
