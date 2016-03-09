@@ -59,7 +59,11 @@ do master_check.do
 ```
 
 ## Contributing
+If you'd like to contribute to the development of the **high-frequency-checks** repository, contact researchsupport@poverty-action.org to obtain the proper privileges.
 
+To clone the repository to your local directory, open a terminal window and enter the following: 
 ```
 git clone https://github.com/PovertyAction/high-frequency-checks.git
 ```
+(**Note:** you must have the [git](https://git-scm.com/downloads) version control system software installed on your machine.)
+
