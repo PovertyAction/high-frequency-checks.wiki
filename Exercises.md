@@ -76,7 +76,7 @@ Try to understand what each section does: most sections are set up to run automa
 
 1. Open the `hfc_inputs.xlsx` file in Excel. This is where you'll configure each of the 12 daily logic checks. Each logic check has its own worksheet. You'll notice, we've tried to make the input file more user-friendly by adding automatic formatting and help boxes in each sheet. In this exercise we're going to configure checks for the `survey_data.dta` data set.
 
-2. Open the `1. incomplete` sheet and review the help boxes. This check 
+2. Open the `1. incomplete` sheet and review the help boxes. This check verifies that all surveys have been completed. It corresponds with the `ipacheckcomplete` command in the `master_check.do` file. **For our data set, a value of 2 in the variable `intstatus` indicates a complete interview. Update the `variable` and `complete_value` columns to reflect this.**
 
 3. Open the `2. duplicates` sheet...
 
