@@ -7,7 +7,7 @@ Jump to: [Installation](#installation) - [Background](#background) - [The Data](
 In order to complete the exercise you will need to have Stata 13.0 or higher. You will also need to have the `ipacheck.pkg` package installed (for help see the [installation](Home#installation) page) and both `readreplace` and `cfout`.
 
 # Background
-A **high-frequency check** is a check of some element of the data collection process, completed on a regular basis as new data comes in. At IPA, high-frequency checks are typically implemented in Stata, after the data flow1 is complete. High-frequency checks can provide information about any of the following elements of data collection: 
+A **high-frequency check** is a check of some element of the data collection process, completed on a regular basis as new data comes in. At IPA, high-frequency checks are typically implemented in Stata, after the data flow is complete. High-frequency checks can provide information about any of the following elements of data collection: 
   - The quality of the data 
   - Enumerator performance 
   - The DDC survey program (are there programming errors?) 
