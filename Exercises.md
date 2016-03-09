@@ -7,15 +7,15 @@ Jump to: [Installation](#installation) - [Background](#background) - [The Data](
 In order to complete the exercise you will need to have Stata 13.0 or higher. You will also need to have the `ipacheck.pkg` package installed (for help see the [installation](Home#installation) page) and both `readreplace` and `cfout`.
 
 # Background
-A **high-frequency check** is a check of some element of the data collection process, completed on a regular basis as new data comes in. At IPA/J-PAL, high-frequency checks are typically implemented in Stata, after the data flow1 is complete. High-frequency checks can provide information about any of the following elements of data collection: 
+A **high-frequency check** is a check of some element of the data collection process, completed on a regular basis as new data comes in. At IPA, high-frequency checks are typically implemented in Stata, after the data flow1 is complete. High-frequency checks can provide information about any of the following elements of data collection: 
   - The quality of the data 
   - Enumerator performance 
   - The DDC survey program (are there programming errors?) 
   - The data flow (are there systemic flaws?) 
 
-Given how much information they can provide about the quality of the data collection, high-frequency checks are one of the major benefits of DDC. It’s hard to overstate how important these
-checks are. High-frequency checks are different from DDC logic checks,2 which are programmed into the DDC survey program and not in Stata. Typically, high-frequency checks are checks that can’t be
-implemented in a DDC program. For instance, while DDC logic checks are restrictions on a field or the relationship between fields within a survey, high-frequency checks often check trends across surveys. 
+Given how much information they can provide about the quality of the data collection, high-frequency checks are one of the major benefits of DDC. It’s hard to overstate how important these checks are. High-frequency checks are different from DDC logic checks, which are programmed into the DDC survey program and not in Stata. Typically, high-frequency checks are checks that can’t be implemented in a DDC program. For instance, while DDC logic checks are restrictions on a field or the relationship between fields within a survey, high-frequency checks often check trends across surveys. 
+
+IPA recommends the following minimum checks be included in any high frequency check files (**Note:** these are all included in the `high-frequency-check` template)
 
 ### Daily logic checks
  1. Check that all interviews were completed
@@ -130,7 +130,18 @@ Try to understand what each section does: most sections are set up to run automa
 
 ### Section 3: Run the HFCs
 
+1. Now that the inputs are set, we are ready to run the HFCs. Save the input file and open the `master_check.do` file.
+
+2. Normally, at this point we'd need to make sure the top section (the local definitions and the pre-processing) of the `master_check.do` file is correctly specified and matches the survey input. In this case these have already been done for you. 
+
+3. Run the `master_check.do` file by either clicking the icon at the top of the do-file editor or by typing the following in the command window.
+
+```Stata
+do master_check.do
+```
+
 ### Section 4: Review the Output
+1. Once `master_check.do` has finished running, you should have an updated `hfc_output.xlsx` available. This file contains lists of check violations encountered by the HFC program. Open this file to inspect t
 
 ### Section 5: Make Replacements
 
