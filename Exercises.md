@@ -66,10 +66,11 @@ We will be working with the `survey_data.dta` data set. This data is adapted fro
     - **`hfc_enumerators.xlsx`** - this is the enumerator dashboard file; it contains summary survey statistics by enumerator and can be useful for field management/incentives.
     - **`master_check.do`** - this is the master do-file; it reads the inputs, makes any replacements, runs the HFC checks, outputs violations and produces the dashboard.
 
-3. Open the `master_check.do` file:
+3. Open the `master_check.do` file and review the major sections: local definitions; pre-process import data; import globals from Excel; replacements and corrections; high frequency checks; additional user checks; create enumerator dashboard; and research dashboard. 
     ```Stata
     doedit master_check.do
     ```
+Try to understand what each section does. 
 
 ### Section 2: Configure the Inputs
 
