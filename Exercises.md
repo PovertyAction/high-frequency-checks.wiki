@@ -85,11 +85,17 @@ Try to understand what each section does: most sections are set up to run automa
 5. Open the `4. no miss` sheet and review the help boxes. This check verifies that certain variables have no missing values. The inputs are loaded to the `ipachecknomiss` command in the `master_check.do` file. **For our data set, the variables `gpsLatitude, gpsLongitude, enumid, starttime, endtime, SubmissionDate, ward, gender, age` should have no missing values. update the `variable` column to reflect this.**
 
 
-6. Open the `5. follow up` sheet...
+6. Open the `5. follow up` sheet and review the help boxes. This check verifies that follow up data matches data in the master tracking sheet. The inputs are loaded to the `ipacheckfollowup` command. **This survey was not a follow up so this check is not relevant. You can leave it blank.**
 
-7. Open the `6. skip` sheet...
+7. Open the `6. skip` sheet and review the help boxes. This check verifies survey logic and skip patterns. The inputs are loaded to the `ipacheckskip` command. **Update the `variable`, `assert`, and `if_condition` columns with the logic checks in the table below.**
+    variable  |	assert	     |  if_condition
+    ----------|--------------|--------------
+    pregnant  | pregnant==.  | gender==0
+    salary    | salary==.    | employyear==4
+    occupation| occupation==.| employyear==4
+    employyear| employmt==0  | employyear==4
 
-8. Open the `7. all miss` sheet...
+8. Open the `7. all miss` sheet and review the help boxes. This check verifies that certain variables have no missing values. The inputs are loaded to the `ipachecknomiss` command in the `master_check.do` file. **For our data set, the variables `gpsLatitude, gpsLongitude, enumid, starttime, endtime, SubmissionDate, ward, gender, age` should have no missing values. update the `variable` column to reflect this.**
 
 9. Open the `8. constraints` sheet...
 
