@@ -117,7 +117,16 @@ Try to understand what each section does: most sections are set up to run automa
 12. Open the `11. outliers` sheet and review the help boxes. This check looks for potential outliers in continuous variable values. The inputs are loaded to the `ipacheckoutliers` command. **For our data set, we define a value 3.0 times the interquartile range as an outlier for the variables `salary` and `childnum` indicate consent. Update the `variable` and `iqr_multiplier` columns to reflect this.**
 
 
-13. Open the `enumdb` sheet...
+13. Open the `enumdb` sheet and review the help boxes. This check creates the enumerator dashboard (`hfc_enumerators.xlsx`). The inputs are loaded to the `ipacheckenum` command. **Update the columns with the data in the table below.**
+
+    dkrf_variable | missing_variable | duration_variable | exclude_variable | submission_date
+    ------------- | ---------------- | ----------------- | ---------------- | ---------------
+    eduattain	  | consent	     | ta_*	         | SubmissionDate   | SubmissionDate
+    occupation	  | consentsign	     |                   | starttime	    |
+    employyear	  | gpsLatitude	     |                   | endtime	    |
+    childnum	  | gpsLongitude     |   	         | ta_*	            |
+    instatus      |                  |                   |                  |
+
 
 ### Section 3: Run the HFCs
 
