@@ -152,12 +152,12 @@ do master_check.do
 
     id  | enumerator | variable	 | label | value | message | notes | drop | newvalue
     --- | ---------- | --------- | ----- | ----- | ------- | ----- | ---- | --------
-    510	|  36	     | salary    | D7. How much have ... | 15000 | Value is high... |  |  | 1500
-    640	|  25 	     | salary	 | D7. How much have ... | 20000 | Value is high... |  |  | 2000
-    877	|  23	     | salary	 | D7. How much have ... | -999  | Value is small... |  |  | .d
-   1004 |  24	     | salary	 | D7. How much have ... | 23000 | Value is high... |  |  | 2300
-   1612 |  35	     | salary	 | D7. How much have ... | 13000 | Value is high... |  |  | 1300
-   1671 |  34	     | salary	 | D7. How much have ... | 12000 | Value is high... |  |  | 1200
+    510	|  36	     | salary    | ... | 15000 | ... |  |  | 1500
+    640	|  25 	     | salary	 | ... | 20000 | ... |  |  | 2000
+    877	|  23	     | salary	 | ... | -999  | ... |  |  | .d
+   1004 |  24	     | salary	 | ... | 23000 | ... |  |  | 2300
+   1612 |  35	     | salary	 | ... | 13000 | ... |  |  | 1300
+   1671 |  34	     | salary	 | ... | 12000 | ... |  |  | 1200
 
 3. Open the `master_check.do` file and scroll down to the replacements section. You'll notice the following line is currently commented out. 
 
