@@ -67,10 +67,10 @@ git clone https://github.com/PovertyAction/high-frequency-checks.git
 ```
 **Note:** you must have the [git](https://git-scm.com/downloads) version control system software installed on your machine.
 
-To begin developing you must first checkout your own branch of the repository. A branch is a separate instance of the code source where you can edit without affecting the master. To learn more about branching see [here](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell). To checkout a branch type the following in the terminal from the **high-frequency-check** directory.
+To begin development you must first checkout your own branch of the repository. A branch is a separate instance of the code source where you can edit without affecting the master. To learn more about branching see [here](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell). To checkout a branch type the following in the terminal from the **high-frequency-check** directory.
+
 ```
 git checkout -b yourbranchname
 ```
-It helps to use an expressive branch name so people will understand what changes you are working on. For instance, if the purpose of the development is to fix issue #5 you might name your branch `fix5`.
 
-To commit these 
+It helps to use an expressive branch name so people will understand what changes you are working on. For instance, if the purpose of the development is to fix issue #5 you might name your branch `fix5`.
