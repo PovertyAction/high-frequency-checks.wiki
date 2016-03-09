@@ -143,7 +143,16 @@ do master_check.do
 ### Section 4: Review the Output
 1. Once `master_check.do` has finished running, you should have an updated `hfc_output.xlsx` available. This file contains lists of check violations encountered by the HFC program. Open this file and inspect the contents. You'll notice it is arranged in the same format as the input with a separate sheet for each check. The output also includes a summary with overall violation counts.
 
-2. 
+2. Using the `hfc_output.xlsx` file. Answer the following questions:
+  - **How many interviews have been conducted?**
+  - **How many incomplete interviews are there? Inspect any incomplete observations and see if you can figure out what is going on. (Hint use the `list` command)**
+  - **How many duplicates are there? Inspect these duplicates and see if you can figure out what is going on.**
+  - **How may variables have missing values that shouldn't be missing? What can we do about these?**
+  - **How many skip pattern/logic violations are there? What can be done to prevent/resolve these?**
+  - **How many constraint violations are there? Do any values appear to be nonsensical? What should be done?**
+  - **Do you see any specify options that could be recoded or new categories?**
+
+3. Open the `hfc_enumerators.xlsx` file and inspect the contents. **Do you notice any significant differences between the enumerators? What should be done in response to these findings?**
 
 ### Section 5: Make Replacements
 1. Open the `hfc_replacements.xlsx` workbook and read the help boxes. This file is used to make batch corrections/edits to the survey data set based on errors or violations found via the HFC template. You may notice that it has the same column headings as the output file... this is by design. You can copy output violations directly into the replacement file and make corrections by updating the `newvalue` column if/when a solution is discovered after consultation with the field team.
@@ -171,8 +180,9 @@ do master_check.do
 	import(firstrow)
    */
    ```
-This line makes the replacements in the `hfc_replacements.xlsx` file by calling the `readreplace command`. Uncomment these lines so that the replacements in item 2. can be made by removing `/*` and `*/` lines.
+This line makes the replacements in the `hfc_replacements.xlsx` file by calling the `readreplace command`. Uncomment these lines so that the replacements in item 2. can be made by removing `/*` and `*/` lines. Save the updated `master_check.do` file.
 
 ### Section 6: Re-run the HFCs
+1. Re-run the `master_check.do` and verify that the replacements were made and the errors no longer appear in the output file. **Inspect the output file for other potential replacements that can be made and add them to the list.**
 
 # Discussion
