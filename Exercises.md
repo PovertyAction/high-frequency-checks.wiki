@@ -1,4 +1,4 @@
-**Note:** This exercise is intended to familiarize you with the `high-frequency-check` templates. All files (except for installations) are located [here](https://github.com/PovertyAction/high-frequency-checks/tree/master/exercise) in the `exercise` folder in the root directory.
+**Note:** This exercise is intended to familiarize you with the `high-frequency-check` templates. All files (except for the ado files) are located [here](https://github.com/PovertyAction/high-frequency-checks/tree/master/exercise) in the `exercise` folder in the root directory.
 
 ---
 Jump to: [Installation](#installation) - [Background](#background) - [The Data](#the-data) - [Instructions](#instructions)
