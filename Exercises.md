@@ -70,7 +70,7 @@ We will be working with the `survey_data.dta` data set. This data is adapted fro
     ```Stata
     doedit master_check.do
     ```
-Try to understand what each section does. 
+Try to understand what each section does: most sections are set up to run automatically, but it helps to have an idea of what is going on.
 
 ### Section 2: Configure the Inputs
 
