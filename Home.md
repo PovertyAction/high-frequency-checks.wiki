@@ -12,11 +12,11 @@ Jump to: [Software Requirements](#software-requirements) - [Installation](#insta
 
 ## Software Requirements
 
-The **high-frequency-checks** templates make extensive use of Stata's excellent Excel modules in order to create outputs that are easy to use and disseminate. Unfortunately, these features are only available in Stata 13.0 or later. Therefore, the user *must have Stata 13.0 or later* installed on their machine prior to running the **high-frequency-checks** templates. IPA employees with older versions of Stata *should contact IT* for access to a newer version.
+The **high-frequency-checks** templates make extensive use of Stata's excellent Excel modules in order to create output files that are easy to use and disseminate. Unfortunately, these features are only available as of Stata 13.0 or later. Therefore, the user *must have Stata 13.0 or later* installed on their machine prior to running the **high-frequency-checks** templates. IPA employees with older versions of Stata *should contact IT* for access to a newer version.
 
 ## Installation
 
-Download the latest version of **high-frequency-checks**
+Download the latest version of **high-frequency-checks** from the release page.
 
 * https://github.com/PovertyAction/high-frequency-checks/releases
 
@@ -29,6 +29,7 @@ net install ipacheck, all replace from("C:/directory/to/ado/")
 /* option #2 - GUI */
 net from "C:/directory/to/ado/"
 ```
+**Note:** you will need to replace `"C:/directory/to/ado"` with the path to the `ado` folder in the **high-frequency-check** folder.
 
 The templates also rely on two other IPA Stata commands: `cfout` and `readreplace`. These can be installed in the Stata command window using `ssc`, i.e.
 
