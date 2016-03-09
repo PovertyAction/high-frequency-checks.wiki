@@ -1,7 +1,7 @@
 **Note:** This exercise is intended to familiarize you with the `high-frequency-check` templates. All files (except for installations) are located [here](https://github.com/PovertyAction/high-frequency-checks/tree/master/exercise) in the `exercise` folder in the root directory.
 
 ---
-Jump to: [Installation](#installation) - [Background](#background) - [The Data](#the-data) - [Instructions](#instructions) - [Discussion](#discussion)
+Jump to: [Installation](#installation) - [Background](#background) - [The Data](#the-data) - [Instructions](#instructions)
 
 # Installation
 In order to complete the exercise you will need to have Stata 13.0 or higher. You will also need to have the `ipacheck.pkg` package installed (for help see the [installation](Home#installation) page) and both `readreplace` and `cfout`.
@@ -184,5 +184,3 @@ This line makes the replacements in the `hfc_replacements.xlsx` file by calling 
 
 ### Section 6: Re-run the HFCs
 1. Re-run the `master_check.do` and verify that the replacements were made and the errors no longer appear in the output file. **Inspect the output file for other potential replacements that can be made and add them to the list.**
-
-# Discussion
