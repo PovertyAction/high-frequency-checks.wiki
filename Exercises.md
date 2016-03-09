@@ -152,12 +152,12 @@ do master_check.do
 
     id  | enumerator | variable	 | label | value | message | notes | drop | newvalue
     --- | ---------- | --------- | ----- | ----- | ------- | ----- | ---- | --------
-    510	|  36	     | salary    | D7. How much have you earned in the past month? | 15000 | Value is high. Soft Max. = 10000 |  |  | 1500
-    640	|  25 	     | salary	 | D7. How much have you earned in the past month? | 20000 | Value is high. Soft Max. = 10000 |  |  | 2000
-    877	|  23	     | salary	 | D7. How much have you earned in the past month? | -999  | Value is small. Soft Min. = 0 |  |  | .d
-   1004 |  24	     | salary	 | D7. How much have you earned in the past month? | 23000 | Value is high. Soft Max. = 10000 |  |  | 2300
-   1612 |  35	     | salary	 | D7. How much have you earned in the past month? | 13000 | Value is high. Soft Max. = 10000 |  |  | 1300
-   1671 |  34	     | salary	 | D7. How much have you earned in the past month? | 12000 | Value is high. Soft Max. = 10000 | 1200
+    510	|  36	     | salary    | D7. How much have ... | 15000 | Value is high. Soft Max. = 10000 |  |  | 1500
+    640	|  25 	     | salary	 | D7. How much have ... | 20000 | Value is high. Soft Max. = 10000 |  |  | 2000
+    877	|  23	     | salary	 | D7. How much have ... | -999  | Value is small. Soft Min. = 0 |  |  | .d
+   1004 |  24	     | salary	 | D7. How much have ... | 23000 | Value is high. Soft Max. = 10000 |  |  | 2300
+   1612 |  35	     | salary	 | D7. How much have ... | 13000 | Value is high. Soft Max. = 10000 |  |  | 1300
+   1671 |  34	     | salary	 | D7. How much have ... | 12000 | Value is high. Soft Max. = 10000 | 1200
 
 3. Open the `master_check.do` file and scroll down to the replacements section. You'll notice the following line is currently commented out. 
 
