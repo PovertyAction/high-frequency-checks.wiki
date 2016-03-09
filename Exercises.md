@@ -96,9 +96,15 @@ Try to understand what each section does: most sections are set up to run automa
     occupation | occupation==. | employyear==4
     employyear | employmt==0   | employyear==4
 
-8. Open the `7. all miss` sheet and review the help boxes. This check verifies that certain variables have no missing values. The inputs are loaded to the `ipachecknomiss` command in the `master_check.do` file. **For our data set, the variables `gpsLatitude, gpsLongitude, enumid, starttime, endtime, SubmissionDate, ward, gender, age` should have no missing values. update the `variable` column to reflect this.**
+8. Open the `7. all miss` sheet and review the help boxes. This check verifies that certain variables are not all missing. The inputs are loaded to the `ipacheckallmiss` command in the `master_check.do` file. **For our data set, check all survey variables to see if any are all missing.**
 
-9. Open the `8. constraints` sheet...
+9. Open the `8. constraints` sheet and review the help boxes. This check verifies hard and soft constraints. The inputs are loaded to the `ipacheckconstraints` command in the `master_check.do` file. **Update the `variable`, `soft_min`, and `soft_max` columns with the logic checks in the table below.**
+
+    variable | soft_min | soft_max
+    -------- | -------- | --------
+    age	     |    18	| 24
+    salary   |    0	| 10000
+    childnum |    0	| 5
 
 10. Open the `9. specify` sheet...
 
