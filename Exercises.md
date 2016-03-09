@@ -141,9 +141,21 @@ do master_check.do
 ```
 
 ### Section 4: Review the Output
-1. Once `master_check.do` has finished running, you should have an updated `hfc_output.xlsx` available. This file contains lists of check violations encountered by the HFC program. Open this file to inspect t
+1. Once `master_check.do` has finished running, you should have an updated `hfc_output.xlsx` available. This file contains lists of check violations encountered by the HFC program. Open this file and inspect the contents. You'll notice it is arranged in the same format as the input with a separate sheet for each check. The output also includes a summary with overall violation counts.
+
+2. 
 
 ### Section 5: Make Replacements
+1. Open the `hfc_replacements.xlsx` workbook and read the help boxes. This file is used to make batch corrections/edits to the survey data set based on errors or violations found via the HFC template. You may notice that it has the same column headings as the output file... this is by design. You can copy output violations directly into the replacement file and make corrections by updating the `newvalue` column if/when a solution is discovered after consultation with the field team.
+
+2. After communicating the output of the HFCs with your field teams you discover that several values of the `salary` variable that were caught by the constraint and outlier checks were incorrectly input. Back check data confirms that the enumerator entered an extra zero. **To update the survey data enter the corrections below in the replacements file.**
+
+
+3. Open the `master_check.do` file and scroll down to the replacements section. You'll notice the following line is currently commented out. 
+
+   ```Stata
+   
+   ```
 
 ### Section 6: Re-run the HFCs
 
