@@ -78,11 +78,12 @@ Try to understand what each section does: most sections are set up to run automa
 
 2. Open the `1. incomplete` sheet and review the help boxes. This check verifies that all surveys have been completed. It corresponds with the `ipacheckcomplete` command in the `master_check.do` file. **For our data set, a value of 2 in the variable `intstatus` indicates a complete interview. Update the `variable` and `complete_value` columns to reflect this.**
 
-3. Open the `2. duplicates` sheet...
+3. Open the `2. duplicates` sheet and review the help boxes. This check verifies that there are no duplicate surveys. The inputs are loaded to the `ipacheckdups` command in the `master_check.do` file. **For our data set, the variable `id` should contain no duplicates. Update the `variable` column to reflect this.**
 
-4. Open the `3. consent` sheet...
+4. Open the `3. consent` sheet and review the help boxes. This check verifies that all surveys have consent. The inputs are loaded to the `ipacheckconsent` command in the `master_check.do` file. **For our data set, the value 1 for variables `consent` and `consentsign` indicate consent. Update the `variable` and `consent_value` columns to reflect this.**
 
-5. Open the `4. no miss` sheet...
+5. Open the `4. no miss` sheet and review the help boxes. This check verifies that certain variables have no missing values. The inputs are loaded to the `ipachecknomiss` command in the `master_check.do` file. **For our data set, the variables `gpsLatitude, gpsLongitude, enumid, starttime, endtime, SubmissionDate, ward, gender, age` should have no missing values. update the `variable` column to reflect this.**
+
 
 6. Open the `5. follow up` sheet...
 
