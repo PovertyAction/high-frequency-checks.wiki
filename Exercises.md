@@ -106,15 +106,18 @@ Try to understand what each section does: most sections are set up to run automa
     salary   |    0	| 10000
     childnum |    0	| 5
 
-10. Open the `9. specify` sheet...
+10. Open the `9. specify` sheet and review the help boxes. This check lists all non-missing specify other values to identify possible recodes or new categories. The inputs are loaded to the `ipacheckspecify` command. **Update the `specify_variable` column with all specify other variables.**
 
-11. Open the `10. dates` sheet...
+11. Open the `10. dates` sheet and review the help boxes. This check looks for common survey date errors. The inputs are loaded to the `ipacheckdates` command. **Update the `startdate`, `enddate`, and `surveystart` columns with the data in the table below.**
 
-12. Open the `11. outliers` sheet...
+    startdate | enddate | surveystart
+    --------- | ------- | -----------
+    startdate | enddate	| 11/01/2015
+
+12. Open the `11. outliers` sheet and review the help boxes. This check looks for potential outliers in continuous variable values. The inputs are loaded to the `ipacheckoutliers` command. **For our data set, we define a value 3.0 times the interquartile range as an outlier for the variables `salary` and `childnum` indicate consent. Update the `variable` and `iqr_multiplier` columns to reflect this.**
+
 
 13. Open the `enumdb` sheet...
-
-14. Open the `researchdb` sheet...
 
 ### Section 3: Run the HFCs
 
