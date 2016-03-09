@@ -125,7 +125,7 @@ Try to understand what each section does: most sections are set up to run automa
     occupation	  | consentsign	     |                   | starttime	    |
     employyear	  | gpsLatitude	     |                   | endtime	    |
     childnum	  | gpsLongitude     |   	         | ta_*	            |
-    instatus      |                  |                   |                  |
+    intstatus     |                  |                   |                  |
 
 
 ### Section 3: Run the HFCs
