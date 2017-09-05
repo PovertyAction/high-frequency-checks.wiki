@@ -4,7 +4,7 @@ Welcome to the **high-frequency-checks** wiki! These Stata templates are designe
 - [[Background]] 
 - [[Courses]]
 - [[Examples]] 
-- [[Exercises]] 
+- [[Exercise]] 
 - [Chatter](https://poverty-action.my.salesforce.com)
 
 ----
