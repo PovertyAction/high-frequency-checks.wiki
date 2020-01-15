@@ -46,7 +46,6 @@ ssc install readreplace
 - [xlsx](https://github.com/PovertyAction/high-frequency-checks/tree/master/xlsx) - this folder contains blank `xlsx` forms with HFC formatting
 - `master_check.do`
 - `hfc_inputs.xlsx`
-- `hfc_enumerators.xlsx`
 - `hfc_replacements.xlsx`
 - `hfc_outputs.xlsx`
 
