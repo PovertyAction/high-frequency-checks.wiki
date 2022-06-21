@@ -1,208 +1,466 @@
-Jump to: [Introduction](#introduction) - [The ipacheck Package](#the-ipacheck-package) - [Installation](#installation) - [Software Requirements](#software-requirements) - [Exercise](#exercise)
+Jump to: [The ipacheck Package](#the-ipacheck-package) - [Installation](#installation) - [Software Requirements](#software-requirements) - [Exercise](#exercise)
 
-## Introduction
-A **high-frequency check (HFC)** is a check that is routinely performed on a survey/research dataset as it is being collected to monitor the quality of the data collection process and flag any potential issues. HFCs are similar in concept to the quality assurance (QA) checks that are commonly used in the tech sector for validating and cleaning server-side data; however, when referring to an HFC we make 2 important assumptions: 
-
-  1. The data are collected via survey or other active collection process.
-  2. The intended use of the data is to answer research question(s). 
-
-These assumptions focus our definition of the "quality" of our data to more clearly mean the data's ability to provide accurate and unbiased estimates of the outcomes and covariates of interest in our research study. 
-
-At IPA, HFCs are typically implemented in Stata, after the data have been downloaded, imported, and minimally cleaned. While the types of checks included among the HFCs can vary from project to project, they typically include checks of:
-
- - Anomalous entries or submissions (e.g. outliers, duplicates, illogical responses, etc.)
- - The consistency of data across forms/survey rounds
- - The functioning of the survey program
- - The performance of the enumerators
- - General measures of "quality" (e.g. missingness, nonresponse, timing, etc.)
-
-Given the wealth of information they can provide, it’s hard to overstate just how important consistent implementation of HFCs are. Indeed, the ability to run faster and more detailed HFCs is one of the **MAJOR** advantages of digital data collection vis-a-vis paper. 
-
-## The ipacheck Package
-To help projects run HFCs more efficiently, IPA has developed the `ipacheck` Stata package. The package contains a set of user-written Stata commands that perform common checks and export the results to easy-to-read Excel documents. These commands can roughly be divided into 4 categories: Survey Tracking, Logic Checks, Enumerator Summaries, and Research Summaries. They perform the following checks:
-
-**Survey Tracking**
-
- 1. Check the progress towards productivity/recruitment goals by day and by geographic variable
-
-**Logic Checks**
-
- 0. Check that all submissions are using the most recent version of the survey form
- 1. Check that all interviews were completed
- 2. Check that there are no duplicate observations
- 3. Check that all surveys have consent
- 4. Check that certain critical variables have no missing values
- 5. Check that follow up record information matches original
- 6. Check skip patterns and constraints
- 7. Check that no variable has all missing values
- 8. Check hard/soft constraints
- 9. Check specify other variables for items that were mismarked as 'other'
- 10. Check that date values fall within survey range
- 11. Check that there are no outliers for unconstrained variables
- 12. Compile all field comments
- 13. Check SurveyCTO text audit fields for duration per question
-
-**Enumerator Summary**
-
- 1. Check the percentage of “don’t know” and “refusal” values for each variable by enumerator
- 2. Check the percentage giving each answer for key filter questions by enumerator
- 3. Check the percentage of survey refusals by enumerator
- 4. Check the number of surveys per day by enumerator
- 5. Check average interview duration by enumerator
- 6. Check the duration of consent and other important questions (anthropometrics, games, etc) by enumerator
- 7. Check the percentage of choosing "other" response by enumerator
- 8. Check summary statistics of key variables by enumerator
-
-**Research Summary**
-
- 1. Check the frequencies of responses to key research variables.
- 2. Check the frequencies of responses by treatment status.
- 3. Check the frequencies of responses by demographic/geographic characteristics.
- 4. Check for any variables with low response variance.
- 5. Check refusal/not found rates by treatment status.
+Welcome to **IPA's** exercises. These exercises are designed to help familiarize users with the setup and use of *IPA's* Data Management System which includes, High-Frequency Checks (HFCs), Survey Tracking and Back Check comparison. 
 
 ## Installation
-The `ipacheck.pkg` package bundles a series of user-written Stata commands created to expedite running high-frequency checks at IPA. To install, open Stata and enter one of the following:
+The `ipacheck` package bundles a series of user-written Stata commands created to expedite running high-frequency checks at IPA. To install, open Stata and enter one of the following:
+
+The **high-frequency-checks** templates rely on a series of user-written Stata commands. These commands have been wrapped up in a single Stata package (`ipacheck`) for convenience. To install, open Stata and enter the following code:
 
 ```Stata
-/* option #1 ‐ GitHub install (NOTE: requires internet)  */
-net install ipacheck, ///
-	from("https://raw.githubusercontent.com/PovertyAction/high-frequency-checks/master/ado") ///
-	replace
+* install ipacheck
+net install ipacheck, all replace from("https://raw.githubusercontent.com/PovertyAction/high-frequency-checks/master")
+ipacheck update
 
-/* option #2 ‐ local install */
-net install ipacheck, ///
-	from("C:/directory/to/ado/") ///
-	replace
-```
-
-**Note:** you will need to replace `"C:/directory/to/ado"` with the path to the ado folder in the folder.
-
-The templates also rely on two other IPA Stata commands: `cfout` and `readreplace`. These can be installed in the Stata command window using `ssc`, i.e.
-
-```
-ssc install cfout
-ssc install readreplace
+* after initial installation ipacheck can be updated at any time via
+ipacheck update
 ```
 
 ## Software Requirements
-The `ipacheck` package makes extensive use of Stata's Excel modules in order to create output files that are easy
-to use and disseminate. Unfortunately, these features are only available as of **Stata 14.1 or later**. Therefore, users must have Stata 14.1 or greater installed on their machine prior to running the `ipacheck` templates. IPA employees with older versions of Stata should contact IT for access to a newer version.
+The current version of **Data Management System (DMS)** templates (version 4.0) is only available for Stata 17.0 or later. Therefore, the user *must have **Stata 17.0 or later*** installed on their machine prior to running the **DMS**. IPA employees with older versions of Stata *should contact IT* for access to a newer version.
 
 ## Exercise
-Below is an exercise to show you how to use the `ipacheck` package. In the exercise, we will be working with data collected from a previous IPA project. The survey instrument is a simple household survey. The data were collected using SurveyCTO, all PII have been removed and any GPS points have been anonymized. 
+Below is an exercise to show you how to use the `ipacheck` package. In the exercise, you will be working with data collected from a previous IPA project. The survey instrument is a simple household survey. The data was collected using SurveyCTO, all PII have been removed and any GPS points have been anonymized. 
 
 ## Instructions
 
 ### Section 1: Package Overview	
 
- 1. To download the exercise, start by using the ipacheck command. This will initialize a folder structure, readme files, all the input sheets, and the data for the exercise: 
+To download the exercise, start by using the ipacheck command. This will initialize a folder structure, readme files, all the input sheets, and the data for the exercise: 
 ```
+* To download the exercise folder and files to current directory
 ipacheck new, exercise
+
+* To download the exercise folder and files to a different directory, use the folder option as follows
+ipacheck new, exercise folder("folder path here")
 ```
-**Note:** if you are using the ipacheck package for your own project, you can use `ipacheck new` to download the file structure and input files without the exercise data. Use `help ipacheck` for the full functionality.
+**Note:** The program may delay in fetching the files if you have a slow internet connection.
 
- 2. Now that we're in the proper directory, let's take a look at the HFC files. Start with the `04_checks/01_inputs` folder. You should see these files:
+There are also a few additional utility functions included in the ipacheck package including:
 
-     - `hfc_inputs.xlsm` - this is the input Excel file; inside you'll find a convenient form for configuring the HFC commands.
-     - `hfc_replacements.xlsm` - this is the replacement Excel file; it is a running list of edits/corrections based on HFC outputs; these replacements can be automatically added to your workflow using `readreplace`.
+- `ipacheck update` - downloads the updated ado files directly from GitHub whenever IPA HQ releases an update so you don't have to go through the above Installation process again.
+
+- `ipacheck version` - lists the current installed versions of the user-written commands (useful for verifying you have the latest installed). 
+
+ Now that we're in the proper directory, let's take a look at the HFC files. Start with the `3_checks/1_inputs folder`. You should see these files:
+
+- `hfc_inputs.xlsm` - input Excel file; inside you'll find a convenient form for configuring some of the HFC commands.
+- `corrections.xlsm` - replacement Excel file; it is a running list of edits/corrections based on HFC outputs; these replacements can be automatically added to your workflow using `ipacheckcorrections`.
+- `specifyrecode.xlsm` - other specify input Excel file; it is a running list instruction for recoding other specify values; these instructions will be automatically added to your workflow using `ipacheckspecifyrecode`.
   
-Now go back to the main folders, and navigate to `02_dofiles`.
-   - `master_check.do` - this is the master dofile; it reads the inputs, makes any replacements, runs the HFC checks, runs back checks, outputs violations and produces the dashboard.
+Now go back to the main folders.
 
- 3. Open the `master_check.do` file and review the major sections. This file is the primary controller for the HFCs, it is documented to help you understand what it's doing at each stage. All sections are set up to run according to how you set up the inputs file, buy it helps to have an idea of what is going on to be able to troubleshoot issues.
+- `0_master.do` - master dofile; it runs all other do-files 2_dofiles folder
 
-   By pulling from a centralized source you'll always make sure you're starting fresh with the latest files. There are also a few other utility functions included in the `ipacheck` package including:
+Now navigate to 2_dofiles.
 
-   - `ipacheck update` - downloads the updated ado files directly from GitHub whenever IPA HQ releases an update so you don't have to go through the above [Installation](#installation) process again.
-   - `ipacheck version` - lists the current installed versions of the user-written commands (useful for verifying you have the latest installed).
+- `1_globals.do ` - globals do-file; it contains globals for setting up the Data Management System.
 
-### Section 2: Configure the inputs
+- `3_prepsurvey.do` - data preparation do-file; it contains sample code for preparing the raw Survey data for High-Frequency Checks (HFCs).
 
-The following section will take you through the stages of setting up your HFCs. After each stage you are encouraged to run to the corresponding point in the `master_check.do` file to see the outputs created.
+- `4_checksurvey.do` - HFC do-file; it contains code for running checks on the Survey dataset.
 
- 1. Navigate to the `04_checks/01_inputs` folder and open the `hfc_inputs.xlsm` file in Excel. This is where you'll configure the HFCs. Each logic check has its own worksheet. You'll notice, we've tried to make the input file more user-friendly by adding automatic formatting and help boxes in each sheet. In this exercise we're going to configure checks for the `survey_data.dta` dataset.
+- `5_prepbc.do` - data preparation do-file; it contains sample code for preparing the raw Back Check data for Back Check Comparison (HFCs).
 
- 2. Open the `0. setup` sheet. This sheet is where you set global options and link to the the appropriate files necessary for running the HFCs. 
-* Section 1 of the `0. setup` sheet links to all the input and output files (Note: you can include file paths if the files are in separate folders). The *Master Tracking Dataset* refers to a Stata dataset containing your full sample list, either from census or previous survey waves. 
-* Section 2 specifies the names of the input and replacement files. 
-* Section 3 specifies the names of the output files.
-* Section 4 specifies key variables in your survey. 
-* Section 5 specifies code values for don't know, missing, and not applicable. Notice, in this case, this will change all values of `-999` to `.d`, `-888` to `.r`, and `-222` to `.n`. **Keep this in mind when reading outputs and making replacements.**
-* Section 6 includes options for Progress Report using the `progreport` command, which compares survey data to a master dataset for summaries of completion. 
-* Section 7 includes specifications for high-frequency checks.
-* Section 8 specifies options for for back checks. 
-* Section 9 includes your SurveyCTO server and username so you can view observations from a link on the output sheet. 
-* Section 10 allows you to **switch on/off any check**. Even if you fill out a sheet or the specifications for a check, a check will not run if it is not turned on in Section 10.
-**Update the sheet with the options below.** 
- 	[[images/setupsheet.PNG]]
+- `6_checkbc.do` - Back Check do-file; it contains code for running checks on the back check dataset as well as running the back check comparison.
 
- 3. Open the `1. incomplete` sheet and review the help boxes. This check verifies that all surveys have been completed. It corresponds with the `ipacheckcomplete` command in the `master_check.do` file. The `ipacheckcomplete` command can also check that each submission meets a minimum nonmissing entry threshold by specifying a threshold value in the `complete_percent` column. For our data set, a value of 2 in the variable `intstatus` indicates a complete interview. **Update the `variable` and `complete_value` columns to `intstatus` and `2` and update the `complete_percent` column to `40` indicating that we want to flag any submission that has less than 40% of entries as nonmissing.**
+### Section 2: Configure main inputs
 
- 4. Open the `2. duplicates` sheet and review the help boxes. This check verifies that there are no duplicate surveys. The inputs are loaded to the `ipacheckdups` command in the `master_check.do` file. **For our data set, the variables `gpsLatitude` and `gpsLongitude` should contain no duplicates. Update the variable column to reflect this.**
+The following section will take you through the stages of setting up your DMS. 
 
- 5. Open the `3. consent` sheet and review the help boxes. This check verifies that all surveys have consent. The inputs are loaded to the `ipacheckconsent` command in the `master_check.do` file. **For our data set, the value `1` for variable `consent` indicate consent. Update the `variable` and `consent_value` columns to reflect this.**
+Navigate to the `2_dofiles` folder and open the `1_globals.do` file in Excel. This is where you'll configure some of the HFCs. Each section has a description with details for each global. In some instances, the global will already contain default values and you will only need to change this value if necessary. Configure these sections as follows:
 
- 6. Open the `4. no miss` sheet and review the help boxes. This check verifies that certain variables have no missing values. The inputs are loaded to the `ipachecknomiss` command in the `master_check.do` file. For our dataset, the variables `gpsLatitude`, `gpsLongitude`, `enumid`, `consent`, `consentsign`, `ward`, `gender`, and `age` should have no missing values. **Update the `variable` column to reflect this.**
+- Run/Turn Off Specific Checks 
 
- 7. Open the `5. follow up` sheet and review the help boxes. This check verifies that respondent data at follow up matches data in the master list. The inputs are loaded to `ipacheckfollowup` in the `master_check.do` file. For our dataset, we want to verify the consistency of `gender` and `age` between the master list and the current dataset. **Add these variables to the `variable` column.**
+Indicating the value "1" for each check. The value "1" indicates that the check will be run and will therefore be configured. To turn off a specific check, change the value of the corresponding global to 0. In this exercise, we will be running all the checks listed in this section. Therefore ensure that all the checks are activated as shown in the code below. 
 
- 8. Open the `6. logic` sheet and review the help boxes. This check verifies survey logic and skip patterns. The inputs are loaded to the `ipachecklogic` command. **Update the `variable`, `assert` , and `if_condition` columns with the logic checks in the table below.**
- 	[[images/skipsheet.png]]
+```Stata
 
- 9. Open the `7. all miss` sheet and review the help boxes. This check verifies that certain variables are not all missing. The inputs are loaded to the `ipacheckallmiss` command in the `master_check.do` file. **For our data set, check all survey variables to see if any are all missing.** You can use the Stata wildcard `*` or `_all` to do it more efficiently!
+**# Run/Turn Off Specific Checks
+*------------------------------------------------------------------------------*
 
- 10. Open the `8. constraints` sheet and review the help boxes. This check verifies hard and soft constraints. The inputs are loaded to the `ipacheckconstraints` command in the `master_check.do` file. **Update the `variable`, `soft_min`, `soft_max`, `hard_min`, and `hard_max` columns with the logic checks in the table below. Notice that you can use Stata the wildcard `*` to specify constraints for all copies of variables in a repeat group.**
-  	[[images/constraintsheet.png]]
 
- 11. Open the `9. specify` sheet and review the help boxes. This check lists all nonmissing specify other values to identify possible recodes or new categories. The inputs are loaded to the `ipacheckspecify` command. **Update the child and parent column with all specify other variable combinations (hint: use `ds *_other` in the command window)** 
+	* NB: Edit this section: Change the value to 0 to turn off specific checks
+	
+	gl run_corrections   	1 	//  Apply corrections
+	gl run_specifyrecode   	1 	//  Recode other specify
+	gl run_version		1	//  Check for outdated survey form versions
+	gl run_ids		1	//  Check Survey ID for duplicates
+	gl run_dups		1	//  Check other Survey variables for duplicates
+	gl run_missing		1	//  Check variable missingness
+	gl run_outlier		1	//  Check numeric variables for outliers
+	gl run_specify		1	//  Check for other specify values
+	gl run_comments		1	//  Collate and output field comments
+	gl run_textaudit	1	//  Check Survey duration using text audit data
+	gl run_timeuse		1	//  Check active survey hours using text audit data
+	gl run_surveydb		1	//  Create survey Dashboard
+	gl run_enumdb		1	//  Create enumerator Dashboard
+	gl run_tracksurvey	1	//  Report on survey progress
+	gl run_trackbc 		1 	//  Report on Back check progress
+	gl run_bc		1 	//  Back Check comparison  
 
- 12. Open the `10. dates` sheet and review the help boxes. This check looks for common survey date errors. The inputs are loaded to the `ipacheckdates` command. **Update the `startdate`, `enddate` , and `surveystart` columns with the data in the table below.**
-  	[[images/datesheet.png]]
+```
 
- 13. Open the `11. outliers` sheet and review the help boxes. This check looks for potential outliers in continuous variable values. The inputs are loaded to the `ipacheckoutliers` command. For our data set, we define a value 3.0 times the SD as an outlier for the variables `salary` and `childnum`. **Update the `variable` and `multiplier` columns to reflect this.**
+- Input Files
 
- 14. Open the `enumdb` sheet and review the help boxes. This check creates the enumerator dashboard: `hfc_enumerators.xlsx`. It compiles productivity, missing, and nonresponse rates by surveyor and checks for the time spent surveying. The inputs are loaded to the `ipacheckenum` command. **Update the columns with the data in the table below.**
-  	[[images/enumsheet.png]]
+This section specifies the file path for the **hfc_inputs**, the **corrections** and the **recode specify** inputs files. You do not need to change any values here since the default values are correct for this exercise. 
 
- 15. Open the `research oneway` sheet and review the help boxes. This check creates table summaries of key research variables and outputs them to the research file: `hfc_research.xlsx`. The type of summary (means, medians, response frequencies, etc) is determined by the variable `type` specified (e.g. continuous, categorical, binary). The inputs are loaded to the first instance of the `ipacheckresearch` command. **Update the columns with the data in the table below.**
-  	[[images/onewaysheet.png]]
+- Datasets
 
- 16. Open the `research twoway` sheet and review the help boxes. This check is the same as the previous but allows you to summarize key outcomes by another variable (e.g. treatment status, enumerator, region, etc.) specified in the `by` column. **Update the columns with the data in the table just as you did with research oneway, but include `treatment` in the `by' column.**
+This section specifies the file path and filenames for the input datasets required for the various commands. This includes the raw, prepped and de-duplicated survey and back check datasets as well as the collated field comments and text audit datasets. You do not need to change the values for the `rawsurvey`, `preppedsurvey`, `checkedsurvey`, `rawbc`, `preppedbc` and `checkedbc` since the default values are correct for the exercise. 
 
- 17. Open the `backchecks` sheet and review the help boxes. The columns `okrange_min`, `okrange_max`, `ttest`, and `reliability` allow for different specifications and tests, and the `type` column lets you specify what type of question each variable is. **Update the columns with the data in the table below.**
-[[images/bcsheet.png]]
+You will be configuring the `ipatracksurveys` command using a master dataset which has information for each target respondent. Navigate to the `4_data/2_survey` folder and examine the master_data.xlsx file. This file will be used as the master dataset when comparing the surveys submitted to the individuals to be interviewed. After viewing this file, go back to the `1_globals.do` file and indicate the value `“${cwd}/4_data/2_survey/household_preloads.xlsx”` for the global `mastersurvey`. Note that the master data can also be a `dta` or `csv` file. 
 
-### Section 3: Run and Review the Output
- 1. Navigate to the `02_dofiles` folder to open `master_check.do` and make sure it references the correct location and input file in line 17. Run the whole do file. Once `master_check.do` has finished running, you should have an updated `hfc_outputs.xlsx` available. This file contains lists of check violations encountered by the HFC program. Open this file and inspect the contents. You'll notice it is arranged in the same format as the input with a separate sheet for each check. The output also includes a summary with overall violation counts.
+**NB:** `trackingsurvey` is an alternative to `mastersurvey`. However, `trackingsurvey` expects a dataset than contains targets for specified groups. eg. community, district, treatment_status. It is more suitable for census-type surveys when we don't have a pre-selected list of respondents. Explore the dataset `respondent_targets.xlsx` in `4_data/2_survey` to see an example of a `trackingsurvey` dataset. 
 
- 2. Navigate to the `04_checks/02_outputs` folder and open the `hfc_outputs.xlsx` file. Answer the following questions:
-     - **How many interviews have been conducted?**
-     - **Are we missing any submissions that we planned?**
-     - **Is everyone using the latest form version?**
-     - **How many incomplete interviews are there? Inspect any incomplete observations and see if you can figure out what is going on. (Hint use the `list` or `browse` commands)**
-     - **How many duplicates are there?**
-     - **How may variables have missing values that shouldn't be missing?** 
-     - **How many skip pattern/logic violations are there? What can be done to prevent/resolve these?**
-     - **How many constraint violations are there? Do any values appear to be nonsensical? What should be done?**
-     - **Do you see any specify options that could be recoded or new categories?**
-     - **Do all surveys have appropriate dates? What could be going on if not?**
+Ignore the `masterbc` & `trackingbc` globals for now. When will configure those when reviewing the back check sections. 
 
- 3. Open the `hfc_enumerators.xlsx` file and inspect the contents. Do you notice any significant differences between the enumerators? **What should be done in response to these findings?**
+Now configure the `commentsdata` and `textauditdata` global by yourself. Note that these files currently do not exist and will be created when you run your DMS. It is recommended to set the file path for these files to `“${cwd}/4_data/2_survey”`. Also, ensure to use file names that will be easier to identify later on. 
 
- 4. Open the `hfc_research.xlsx` file and inspect the contents. Do the entries make sense? How would you summarize this for your PIs? **Is there anything else you might like to check?**
+Compare your do-file to the code below and make any adjustments if necessary. 
 
- 5. Open the `hfc_duplicates.xlsx` file and inspect the contents. Why do you think the duplicate occurred?
+```Stata
 
- 6. Navigate to the `03_tracking/02_outputs` folder to open the `hfc_tracking.xlsx` file and inspect the contents. How far along is survey progress? Is progress consistent by day and by ward?
+* Datasets
+*------------------------------------------------------------------------------*
+	
+	* NB: Edit this section: Change filenames if necessary
+	
+	gl rawsurvey			"${cwd}/4_data/2_survey/household_survey.dta" 		
+	gl preppedsurvey		"${cwd}/4_data/2_survey/household_survey_prepped.dta"			
+	gl checkedsurvey		"${cwd}/4_data/2_survey/household_survey_checked.dta"	
+	
+	gl mastersurvey 		"${cwd}/4_data/2_survey/household_preloads.xlsx"													
+	gl trackingsurvey 		""
+	
+	gl rawbc 			"${cwd}/4_data/3_backcheck/household_backcheck.dta"
+	gl preppedbc			"${cwd}/4_data/3_backcheck/household_backcheck_prepped.dta"
+	gl checkedbc			"${cwd}/4_data/3_backcheck/household_backcheck_checked.dta"
+	
+	gl masterbc 			"${cwd}/4_data/3_backcheck/household_backcheck_preloads.xlsx"													
+	gl trackingbc 			""
+	
+	gl commentsdata 		"${cwd}/4_data/2_survey/comments_data.dta"
+	gl textauditdata 		"${cwd}/4_data/2_survey/textaudit_data.dta"
 
-### Section 4: Make Replacements
- 1. Open the `hfc_replacements.xlsm` workbook (in the `04_checks/01_inputs` folder) and read the help boxes. This file is used to make batch corrections/edits to the survey dataset based on errors or violations found via the HFC template. You can either drop an observation, replace a value in an observation, or mark an observation as okay once you have confirmed the value and no longer want it to show up in your output files. Create a new sheet using the instruction sheet with the sheetname as `survey_data`, the ID variable as `key`, and the enumerator variable as `enumid`. When filling out this sheet, it is important to use `key` instead of the ID variable since there can be possible duplicates in your ID variable.  
+```
 
- 2. After reviewing all your output files and communicating the output of the HFCs with your field teams you discover that one of the duplicate observations is a duplicate, but has the correct values for the variables `relationship`, `pregnant`, and `childnum`. Use the replacements sheet to change `relationship` from `.d` to `1`, change `pregnant` from `.d` to `0`, change `childnum` from `.d` to `0`, and drop the duplicate with the `key` value `uuid:skdfj-aslkdjr-13lkMTDV`. Make sure to correctly specify the action as `drop`, `replace`, or `okay` for each change. **When dropping an observation, use `id` in the `variable` column and `1201` in the `value` column. This program confirms it is dropping the correct observation by ensuring the values of `variable` and `value` are correct for the key it is dropping.**
+- SurveyCTO media folder
+
+This section specifies the folder that contains the SurveyCTO generated comments and text audits files. You do not need to make changes here since the default values are correct for this exercise. 
+
+- Output Date Folder
+
+This section creates a subfolder in 3_checks/2_outputs for the current date that the DMS is running. This section should never be edited. 
+
+- Output files
+
+This section specifies the output files from the various checks. The output files include the `duplicates`, `corrections`, `recode specify`, `hfc`, `text audit`, `timeuse`, `survey dashboard`, `enumerator dashboard` and `survey tracking` outputs. You do not need to make changes here since the default values are correct for this exercise. 
+
+- Admin variables
+
+This section specifies the global administrative variables for the DMS. These are variables that are used in various sections of the DMS. These include the `key`, `survey id`, `enumerator`, `date`, `team`, `starttime`, `duration`, `form version`, `field comments`, `text audit`, `consent` and `outcome` variables as well as variables to keep in all checks. The default variables specified for some of the globals are correct for this check, however, we need to configure the remaining additional checks as follows.
+
+```Stata
+
+* Admin variables
+*------------------------------------------------------------------------------*
+
+	* NB: Edit this section: Change variable names if necessary. 
+
+	* Required Variables:
+	
+	gl key				"key"												
+	gl id 				"hhid"													
+	gl enum				"a_enum_id"
+	gl enumteam 			"a_team_id"
+	gl bcer				"a_bcer_id"
+	gl bcerteam			"a_team_id"
+	gl date				"starttime"											
+	
+	* Optional Variables:
+
+	gl team 			"a_team_name"													
+	gl starttime 			"starttime"											
+	gl duration			"duration"											
+	gl formversion 			"formdef_version"									
+	gl fieldcomments 		"field_comments"													
+	gl textaudit 			"text_audit"													
+	gl keepvars 			"a_kg a_district"													
+	gl consent 			"c_consent"													
+	gl outcome 			""			
+```
+
+**NB**: The survey has no outcome variable so we will leave the outcome global blank.
+
+- Response values
+
+This section specifies values that represent specified response values in the survey. You will be making some adjustments to this section to reflect the dataset. The values for `cons_vals` are correct and should not be modified. However, you remember from the previous section that the survey does not include an outcome variable, therefore set the value for the `outc_vals` global to empty ie. `""`. 
+
+After reviewing the data, we realize that the survey programming allowed the values -999, 999 and .999 as don’t know values for numeric variables and -888, 888 and .888 as “refuse to answer values for numeric variables. 
  
- 3. Add the file `hfc_replacements.xlsm` and the corresponding sheetname `survey_data` to the `0. setup` sheet of the inputs and name the file for the replacements log in Section 3. Verify that the replacements were made and the errors no longer appear in the output file. Inspect the output file for other potential replacements that can be made and add them to the list.
+To account for this, modify the values of the dk_num and ref_num globals as follows:
 
-### Section 5: Rerun the HFCs
+```Stata
+
+* Missing values
+*------------------------------------------------------------------------------*	
+	
+	* NB: Edit this section: Change values if necessary. 
+	
+	gl cons_vals			"1"													
+	gl outc_vals 			"1"													
+	gl dk_num 			"-999 999 .999"												
+	gl dk_str 			"-999"												
+	gl ref_num			"-888 888 .888"												
+	gl ref_str			"-888"	
+			
+```
+
+### Section 3: Configure additional inputs
+
+The second half of 1_globals.do specify settings that are peculiar to individual checks in the DMS. Review the remaining sections carefully. Note that for many of these sections, you will not need to make any additional changes. After review, make changes to the following sections:
+
+* ipacheckdups: Export variable duplicates
+
+Set the value of the global `dp_vars` as `“resp_contact”` to flag duplicates in phone numbers. 
+
+* ipachecksurveydb: Export Survey Dashboard
+
+Set the value of the global `sv_by` as `“a_district”` to disaggregate the survey dashboard by the values of the `a_district` variable. 
+
+* ipatracksurvey: Export tracking sheet
+
+Set the values of the following globals as follows:
+
+```Stata
+
+* ipatracksurvey: Export tracking sheet
+*------------------------------------------------------------------------------*
+	
+	gl tr_by 			"a_kg"											
+	gl tr_target 			""													
+	gl tr_keepmaster		"a_district"
+	gl tr_keeptracking		""
+	gl tr_keepsurvey 		"submissiondate consent"
+	gl tr_summaryonly 		""
+	gl tr_workbooks 		"workbooks"
+        gl tr_surveyok 			"surveyok"
+
+```			
+
+**Save the `1_globals.do` file.** 
+
+Navigate to the 3_checks/1_inputs folder and open the `hfc_inputs.xlsm` file in Excel. This is where you'll do the additional configuration for the `ipacheckoutliers`, `ipacheckspecify` and `enumstats` for `ipacheckenumdb`. 
+
+Explore the dataset `4_data/2_survey/household_survey.dta` and identify the variables for the following sheets:
+
+* other specify
+
+The “other specify” sheet specifies the parent and child variables for other specify responses. Explore the household dataset and identify the parent and child variables. The parent variables are the control variables which trigger the other specify question. Note that all the child variables in this dataset include _osp in their variable names. 
+
+Upon completion, navigate to `0_archive` and open the file `hfc_inputs_exercise.xlsm` and compare your work with the sheet `“other specify”`. 
+
+* outliers
+
+The “outliers” sheet specifies the numeric variables to check for outliers. These are usually numeric variables that are not constrained or have a wide constraint range. Review the help file for `ipacheckoutliers` to understand what is required for `by`, `method`, `multiplier`, `combine` and the `keepvars` columns. 
+
+Upon completion, navigate to `0_archive` and open the file `hfc_inputs_exercise.xlsm` and compare your work with the sheet `“outliers”`. 
+
+* enumstats 
+
+The `“enumstats”` sheet specifies the variables and additional setup for the `enumstats` option of `ipacheckenumdb`. The variables specified are usually numeric variables for which we want to check for variations among enumerators. For instance, we may want to examine how enumerators are reporting household member counts or total household income. Review the help file for `ipacheckenumdb` to understand what is required for the columns `min`, `mean`, `show_mean_as`, `median`, `sd`, `max` and `combine`. Please note that for this section, there is no single correct or wrong answer, however, to help guide the exercise complete the `enumstats` sheet as follows: 
+
+
+|variable|label|min|mean|show_mean_as|median|sd|max|combine
+|---|---|---|---|---|---|---|---|---|
+|gpsaccuracy|GPS Accuracy|yes|yes| | | |yes| |
+|f_hhm_cnt|(FA2) Based on the definition that I just read to you, how many members are in y|yes|yes| |yes| |yes| |
+|i_phone_num|(I01) How many household members own a working mobile phone?|yes| | |yes| |yes| |
+|j_land_yn|(J01) Does your household own any land?| |yes|percentage| | | | |
+|k_own_yn|(K01) Does your household own any livestock?| |yes|percentage| | | | |
+
+You may also include other variables that you find useful. 
+
+**Save the `hfc_inputs.xlsm` file**. 
+
+Navigate back to `2_dofiles` folder and open up the `3_prepsurvey.do` file. This do-file contains sections of sample codes that may be needed to prepare your data before running the checks. These include dropping variables, destringing variables, generating a short key if needed, generating date variables from default datetime variables and dropping observations that were started before specified dates. 
+
+Review this do-file carefully and make edits where necessary. 
+
+**Example:**
+
+The data includes temporary variables that were added for SurveyCTO programming purposes only and therefore do not contain any useful information. Luckily these variables are prefixed by `tmp_`. Drop these variables by adding `tmp_*` to the list of variables to drop in the “drop unwanted variables” section. 
+
+The data also contains "calculate fields" that were imported as strings instead of numeric variables. Include `*_yn*` to the “destring numeric” variables sections to destring all variables that have the `_yn' in their variable names. Explore the data and include more variables to destring. 
+
+**Save the `3_prepsurvey.do' file.** 
+
+### Section 4: Run and Review the Output
  
- 1. Rerun the `master_check.do` and verify that the replacements were made and the errors no longer appear in the output file. Inspect the output file for other potential replacements that can be made and add them to the list.
+Navigate back to the main folder and open the 0_master.do file. Before running your checks, make sure that your current working directory is the directory that contains `0_master.do` file. 
+
+Comment out the section of the code that runs the import do-file, the back check prep and the back check comparison. 
+
+```Stata
+**# Survey 1
+*------------------------------------------------------------------------------*
+
+	do "2_dofiles/1_globals.do"			// globals do-file
+	* do "2_dofiles/2_import_wbnp_hhs_2021.do"	// import do-file
+	do "2_dofiles/3_prepsurvey.do"			// prep survey do-file
+	do "2_dofiles/4_checksurvey.do"			// check survey do-file
+	* do "2_dofiles/5_prepbc.do"			// prep back check do-file
+	* do "2_dofiles/6_checkbc.do"			// check survey do-file
+```
+
+Run the entire do file. 
+
+After running the do-file, you should get the following error:
+
+```
+worksheet duplicates corrections not found
+```
+
+To resolve this error, we need to set-up the correction sheet. Navigate to `3_checks\1_inputs` and open the file `corrections.xlsm`. Read the instructions and create 2 correction sheets on this workbook using the following information: 
+
+* correction sheet for duplicates
+
+<div align="center" name="duplicates_corrections" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://raw.githubusercontent.com/PovertyAction/high-frequency-checks/master/images/duplicates_corrections.JPG" style="background-color:transparent" ></div>
+
+*NB:* The SurveyCTO auto-generated key variable or another type of key variable should be used as ID when resolving duplicates. Although you can use the key and hence the same sheet to resolve other duplicates, it is recommended to create a separate sheet using the Survey ID since that will facilitate communication when resolving these issues. 
+
+* correction sheet for other issues
+
+<div align="center" name="other_corrections" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://raw.githubusercontent.com/PovertyAction/high-frequency-checks/master/images/other_corrections.JPG" style="background-color:transparent" ></div>
+
+Run the `0_master.do` again. Once it runs successfully, you should have a list of output files in the date subfolder the in 3_checks/2_outputs folder. Open each file and inspect its content.  
+
+Navigate to the `04_checks/02_outputs` folder and open the various output files and answer the following questions:
+
+* How many interviews have been conducted?
+* Are we missing any submissions that we planned?
+* Is everyone using the latest form version?
+* How many Survey ID duplicates are there in the dataset?
+* How many variables have all missing values that shouldn't be missing?
+* How many outliers are flagged? Do any values appear to be nonsensical? What should be done?
+* Do you see any specify options that could be recoded?
+* Which 3 enumerators have the lowest survey productivity scores. 
+* Which 5 enumerators have the highest "don’t know" response rate 
+* Are there any useful comments? What should be done?
+* What time period during the day are the enumerators most active on the field. 
+
+### Section 5: Make Replacements & Recode Other Specify 
+
+Try adding some corrections yourself using the instructions in `corrections.xlsm` that was set-up earlier. Navigate to 0_archive and open the `corrections_exercise.xlsm` for guidance on how to make some of the corrections. 
+
+Re-run the DMS to effect the corrections. Review the corrections logfile in 3_checks/2_outputs to verify that the changes were effected. 
+
+Navigate to 3_checks/2_outputs to inspect the new output files. Review the hfc_output file and include your corrections in the `corrections.xlsm` file. 
+
+NB: Other specify recodes cannot be done in the corrections.xlsm file and must be done in the `specifyrecode.xlsm` file. 
+
+Open the `specifyrecode.xlsm` file (in 3_checks/1_inputs folder). Read the Stata help file for `ipacheckspecifyrecode` to understand how to use the `specifyrecode.xlsm` file. 
+
+Navigate to 0_archive and open the `specifyrecode_exercise.xlsm` for guidance on how to recode other specify values. 
+
+Re-run the DMS to effect the recodes. Review the other specify recode logfile in `3_checks/2_outputs` to verify that the changes were effected.
+
+
+### Section 6: Set-up back check comparison
+
+Navigate back to `2_dofiles` folder and open up the `5_prepbc.do` file. This do-file contains sections of sample codes that may be needed to prepare your back check dataset as well as running back check comparison. Before we edit this do-file, open the `0_globals.do` file and make the following changes to the section titled **ipabcstats: Compare survey and back check data**
+
+```Stata
+*ipabcstats: Compare survey and back check data
+*----------------------------------------------
+	* Comparsion variables
+	* --------------------
+	
+	gl bs_t1vars 		"e_hhh_relig e_hhh_native e_hhh_howlong h_rooms h_electricity h_cook_fuel h_toilet i_radio i_mosquito_net j_land_yn "
+		
+	gl bs_t2vars		"f_hhm_cnt"
+		
+	gl bs_t3vars		"j_land_size j_land_value m_mon_exp m_mon_inc"
+	
+	* Enumerator Checks
+	* -----------------
+	
+	gl bs_showid		"30%"		
+	
+	* Stability Checks 
+	* ----------------
+	
+	gl bs_ttest 		"f_hhm_cnt j_land_size j_land_value m_mon_exp m_mon_inc"
+	
+	gl bs_prtest 		""
+	
+	gl bs_signrank 		""
+	
+	gl bs_level 		"95"
+	
+	* Reliability Checks 	
+        * ------------------
+	
+	gl bs_reliability	"j_land_size j_land_value m_mon_exp m_mon_inc"
+	
+	* Comparison datasets
+	* -------------------
+	
+	gl bs_keepsurvey	""
+	
+	gl bs_keepbc 		""
+	
+	gl bs_full 		""
+												
+	gl bs_nolabel 		"nolabel"	
+	
+	gl bs_dta		""
+	
+	
+	* Options 
+	* -------
+		
+	gl bs_okrange 		"e_hhh_howlong[-1, 1], j_land_size[-5%, 5%], j_land_value [-5%, 5%], m_mon_exp [-10%, 10%], m_mon_inc [-10%, 10%]"
+											
+	gl bs_nodiffnum 	""	
+											
+	gl bs_nodiffstr 	""	
+											
+	gl bs_excludenum 	"${dk_num} ${ref_num}"	
+	
+	gl bs_excludestr	"${dk_str} ${ref_str}"	
+	
+	gl bs_exclusemissing 	"excludemissing" 	
+										
+	gl bs_lower 		"lower"	
+										
+	gl bs_upper 		""	
+											
+	gl bs_nosymbol 		"nosymbol"
+						 			
+	gl bs_trim 		"trim"
+
+```
+
+Navigate back to `2_dofiles` folder and open up the `3_prepbc.do` file. This do-file contains sections of sample codes that may be needed to prepare your back check data before comparison. These include dropping variables, destringing variables, generating a short key if needed, generating date variables from default datetime variables and dropping observations that were started before specified dates.
+
+Review this do-file and make any changes that are necessary. 
+
+Navigate to `3_checks/1_inputs` and re-open the `corrections.xlsm` file. Add a new sheet `bc duplicates corrections` using `a_bcer_id` as the Enumerator "ID Variable (required)" and key as the "ID Variable (required)". 
+
+Re-activate the section of the code that runs the import do-file, the back check prep and the back check comparison. 
+
+```Stata
+**# Survey 1
+*------------------------------------------------------------------------------*
+
+	do "2_dofiles/1_globals.do"			// globals do-file
+	do "2_dofiles/2_import_wbnp_hhs_2021.do"	// import do-file
+	do "2_dofiles/3_prepsurvey.do"			// prep survey do-file
+	do "2_dofiles/4_checksurvey.do"			// check survey do-file
+	do "2_dofiles/5_prepbc.do"			// prep back check do-file
+	do "2_dofiles/6_checkbc.do"			// check survey do-file
+```
+
+Re-run the `0_master.do' file again and review the output. 
