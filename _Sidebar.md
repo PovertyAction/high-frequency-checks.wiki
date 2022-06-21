@@ -2,12 +2,10 @@
 
 ## high frequency checks
 
-- [[Home]] 
 - [[Background]] 
-- [[Courses]]
-- [[Examples]] 
 - [[Exercise]] 
-- [[Videos]]
+- [[FAQs]] 
+- [[Release Notes]] 
 
 ### Help
 
