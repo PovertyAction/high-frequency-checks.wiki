@@ -1,0 +1,3 @@
+### What is the difference between the DMS and HFCs?
+
+The Data Management System (DMS) creates project folder structure, assists with data flow, runs high-frequency checks, de-duplicates and makes replacements on data, creates output on survey progress, runs back checks, and creates logs for project close. High-frequency checks are one component of the different features of the DMS that are run through a project lifecycle. 
