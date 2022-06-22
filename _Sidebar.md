@@ -2,6 +2,7 @@
 
 ## high frequency checks
 
+- [[Home]] 
 - [[Background]] 
 - [[Exercise]] 
 - [[FAQs]] 
