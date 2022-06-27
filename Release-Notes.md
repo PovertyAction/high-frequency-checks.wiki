@@ -25,3 +25,11 @@ DMS v4.0.0 is a major update to the DMS templates. To use this version, you will
 * New command `ipagettd` converts a datetime variable to a date variable. 
 * New command `ipagetcal` creates a calendar dataset
 * New command `ipaanycount` creates a variable that returns the number of variables in varlist for which values are equal to any specified integer/string. 
+* New mata library `lipadms` with commands for formatting excel outputs. Commands include addlines(), addflags(), colwidths(), colformats(), setfont(), setheader() and settotal(). 
+* Discontinued `ipachecklogic`. Code snippets for logic checks to be provided.
+* Discontinued `ipacheckconsent`. Code snippets for logic checks to be provided.
+* Discontinued `ipacheckdates`. Code snippet included in prep do-files.
+* Discontinued `ipacheckfollowup`. `ipabcstats` can perform similar function.
+* Discontinued `ipachecknomiss`. Included in new `ipacheckmissing` command. 
+* Discontinued `ipacheckallmiss`. Included in new `ipacheckmissing` command. 
+* Discontinued `ipacheckimport`. No longer needed in the new DMS. 
