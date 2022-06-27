@@ -1,3 +1,9 @@
+## 23jun2022 v4.0.0
+
+### Bug fixes
+
+* fixed a typo in [`4_checksurvey.do`](https://github.com/PovertyAction/high-frequency-checks/blob/master/do/4_checksurvey.do) which causes an error at `ipacheckversions`. 
+
 ## 22jun2022 v4.0.0 [Major Release]
 
 DMS v4.0.0 is a major update to the DMS templates. To use this version, you will have to re-install the DMS template by following the instructions [here](https://github.com/PovertyAction/high-frequency-checks). **Requires Stata version 17 or later**. 
