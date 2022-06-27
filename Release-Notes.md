@@ -2,7 +2,7 @@
 
 ### Bug fixes
 
-* fixed a typo in [`4_checksurvey.do`](https://github.com/PovertyAction/high-frequency-checks/blob/master/do/4_checksurvey.do) which causes an error at `ipacheckversions`. 
+* fixed a typo in [`4_checksurvey.do`](https://github.com/PovertyAction/high-frequency-checks/blob/master/do/4_checksurvey.do) which causes an error at `ipacheckversions`. This is a very minor bug fix and does not require updating the DMS, users can download a new version [`4_checksurvey.do`](https://github.com/PovertyAction/high-frequency-checks/blob/master/do/4_checksurvey.do). 
 
 ## 22jun2022 v4.0.0 [Major Release]
 
