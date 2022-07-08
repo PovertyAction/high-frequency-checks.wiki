@@ -19,3 +19,16 @@ You can install the DMS by running the following commands in Stata.
 net install ipacheck, all replace from("https://raw.githubusercontent.com/PovertyAction/high-frequency-checks/master")
 ipacheck update
 ```
+
+### How do I install an older DMS release?
+
+You can view and install some of the older versions from the DMS from the [release page](https://github.com/PovertyAction/high-frequency-checks/releases) of this repository. Download the zipped source code to your computer, unzip the file and and run the following command:
+
+```Stata
+* replace "ADO PATH" with the actual ado path in the unzipped folder" 
+net install ipacheck, all replace from("ADO PATH")
+
+example. 
+
+net install ipacheck, all replace from("C:\Users\Downloads\high-frequency-checks-3.0\ado")
+```
