@@ -1,8 +1,20 @@
+## 08jul2022 v4.0.0
+
+### Bug fixes
+
+* `ipacheckoutliers (v4.0.1)`: Fixed "variable not found" error caused by the duplicates in varlist specified in the input sheet. 
+* `ipacheckcorrections (v4.0.1)`: Removed redundant code for preserving and restoring the main dataset. This change has no notable effect on the output.
+* `ipacheckspecifyrecode (v4.0.1)`: Removed code for preserving and restoring the main dataset which caused the program to reset the dataset to its default after applying changes. 
+* `ipacheckenumdb (v4.0.1)`: Fixed "syntax error" issue which occurs when using a numeric enumerator variable. Fixed typo that caused "error in option by()". 
+* `ipachecksurveydb (v4.0.1)`: Fixed "syntax error" issue which occurs when using a numeric enumerator variable. 
+* `ipacheckversions (v4.0.1)`: Fixed "mata: addflags()" syntax issue. 
+* `4_checksurvery (v4.0.1)`: Added sheetreplace option to `ipacheckspecifyrecode`. 
+
 ## 23jun2022 v4.0.0
 
 ### Bug fixes
 
-* fixed a typo in [`4_checksurvey.do`](https://github.com/PovertyAction/high-frequency-checks/blob/master/do/4_checksurvey.do) which causes an error at `ipacheckversions`. This is a very minor bug fix and does not require updating the DMS, users can download a new version [`4_checksurvey.do`](https://github.com/PovertyAction/high-frequency-checks/blob/master/do/4_checksurvey.do). 
+* Fixed a typo in [`4_checksurvey.do`](https://github.com/PovertyAction/high-frequency-checks/blob/master/do/4_checksurvey.do) which causes an error at `ipacheckversions`. This is a very minor bug fix and does not require updating the DMS, users can download a new version [`4_checksurvey.do`](https://github.com/PovertyAction/high-frequency-checks/blob/master/do/4_checksurvey.do). 
 
 ## 22jun2022 v4.0.0 [Major Release]
 
