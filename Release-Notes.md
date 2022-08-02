@@ -1,3 +1,10 @@
+## 02aug2022 v4.0.0
+
+### Bug fixes
+
+* `ipacheckenumdb (v4.0.2)`: Fixed "variable not found" issue. 
+* `4_checksurvery (v4.0.2)`: Corrected corresponding globals for ipacheckcorrections. 
+
 ## 08jul2022 v4.0.0
 
 ### Bug fixes
