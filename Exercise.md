@@ -68,7 +68,7 @@ Now navigate to 2_dofiles.
 
 The following section will take you through the stages of setting up your DMS. 
 
-Navigate to the `2_dofiles` folder and open the `1_globals.do` file in Excel. This is where you'll configure some of the HFCs. Each section has a description with details for each global. In some instances, the global will already contain default values and you will only need to change this value if necessary. Configure these sections as follows:
+Navigate to the `2_dofiles` folder and open the `1_globals.do` file. This is where you'll configure some of the HFCs. Each section has a description with details for each global. In some instances, the global will already contain default values and you will only need to change this value if necessary. Configure these sections as follows:
 
 - Run/Turn Off Specific Checks 
 
@@ -109,7 +109,7 @@ This section specifies the file path for the **hfc_inputs**, the **corrections**
 
 This section specifies the file path and filenames for the input datasets required for the various commands. This includes the raw, prepped and de-duplicated survey and back check datasets as well as the collated field comments and text audit datasets. You do not need to change the values for the `rawsurvey`, `preppedsurvey`, `checkedsurvey`, `rawbc`, `preppedbc` and `checkedbc` since the default values are correct for the exercise. 
 
-You will be configuring the `ipatracksurveys` command using a master dataset which has information for each target respondent. Navigate to the `4_data/2_survey` folder and examine the master_data.xlsx file. This file will be used as the master dataset when comparing the surveys submitted to the individuals to be interviewed. After viewing this file, go back to the `1_globals.do` file and indicate the value `“${cwd}/4_data/2_survey/household_preloads.xlsx”` for the global `mastersurvey`. Note that the master data can also be a `dta` or `csv` file. 
+You will be configuring the `ipatracksurveys` command using a master dataset which has information for each target respondent. Navigate to the `4_data/2_survey` folder and examine the household_preloads.xlsx file. This file will be used as the master dataset when comparing the surveys submitted to the individuals to be interviewed. After viewing this file, go back to the `1_globals.do` file and indicate the value `“${cwd}/4_data/2_survey/household_preloads.xlsx”` for the global `mastersurvey`. Note that the master data can also be a `dta` or `csv` file. 
 
 **NB:** `trackingsurvey` is an alternative to `mastersurvey`. However, `trackingsurvey` expects a dataset than contains targets for specified groups. eg. community, district, treatment_status. It is more suitable for census-type surveys when we don't have a pre-selected list of respondents. Explore the dataset `respondent_targets.xlsx` in `4_data/2_survey` to see an example of a `trackingsurvey` dataset. 
 
