@@ -4,6 +4,7 @@
 
 - [[Home]] 
 - [[Background]] 
+- [[Stata programs]]
 - [[Exercise]] 
 - [[FAQs]] 
 - [[Release Notes]] 
