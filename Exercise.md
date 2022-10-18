@@ -295,7 +295,7 @@ The data includes temporary variables that were added for SurveyCTO programming 
 
 The data also contains "calculate fields" that were imported as strings instead of numeric variables. Include `*_yn*` to the “destring numeric” variables sections to destring all variables that have the `_yn' in their variable names. Explore the data and include more variables to destring. 
 
-**Save the `3_prepsurvey.do' file.** 
+**Save the `3_prepsurvey.do` file.** 
 
 ### Section 4: Run and Review the Output
  
