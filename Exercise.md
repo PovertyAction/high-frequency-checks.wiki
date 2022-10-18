@@ -245,6 +245,7 @@ Set the values of the following globals as follows:
 	gl tr_keepsurvey 		"submissiondate consent"
 	gl tr_summaryonly 		""
 	gl tr_workbooks 		"workbooks"
+        gl tr_save                      ""
         gl tr_surveyok 			"surveyok"
 
 ```			
