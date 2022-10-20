@@ -242,7 +242,7 @@ Set the values of the following globals as follows:
 	gl tr_target 			""													
 	gl tr_keepmaster		"a_district"
 	gl tr_keeptracking		""
-	gl tr_keepsurvey 		"submissiondate consent"
+	gl tr_keepsurvey 		"submissiondate c_consent"
 	gl tr_summaryonly 		""
 	gl tr_workbooks 		"workbooks"
         gl tr_save                      ""
