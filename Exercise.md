@@ -254,7 +254,7 @@ Set the values of the following globals as follows:
 
 **Save the `1_globals.do` file.** 
 
-Navigate to the 3_checks/1_inputs folder and open the `hfc_inputs.xlsm` file in Excel. This is where you'll do the additional configuration for the `ipacheckoutliers`, `ipacheckspecify` and `enumstats` for `ipacheckenumdb`. 
+Navigate to the 3_checks/1_inputs folder and open the `hfc_inputs.xlsm` file in Excel. This is where you'll do the additional configuration for the `ipacheckoutliers`, `ipacheckconstraints`, `ipachecklogic`, `ipacheckspecify` and `enumstats` for `ipacheckenumdb`. 
 
 Explore the dataset `4_data/2_survey/household_survey.dta` and identify the variables for the following sheets:
 
@@ -266,9 +266,21 @@ Upon completion, navigate to `0_archive` and open the file `hfc_inputs_exercise.
 
 * outliers
 
-The “outliers” sheet specifies the numeric variables to check for outliers. These are usually numeric variables that are not constrained or have a wide constraint range. Review the help file for `ipacheckoutliers` to understand what is required for `by`, `method`, `multiplier`, `combine` and the `keepvars` columns. 
+The “outliers” sheet specifies the numeric variables to check for outliers. These are usually numeric variables that are not constrained or have a wide constraint range. Review the help file for `ipacheckoutliers` to understand what is required for `by`, `method`, `multiplier`, `combine` and the `keep` columns. 
 
-Upon completion, navigate to `0_archive` and open the file `hfc_inputs_exercise.xlsm` and compare your work with the sheet `“outliers”`. 
+Upon completion, navigate to `0_archive` and open the file `hfc_inputs_exercise.xlsm` and compare your work with the sheet `“outliers”`.
+
+* constraints
+
+The “constraints” sheet specifies the numeric variables to check for constraint violations. These are usually numeric variables which you want to check for soft constraints. Review the help file for `ipacheckconstraints` to understand what is required for `hard_min`, `soft_min`, `soft_max`, `hard_max` and the `keep` columns. 
+
+Upon completion, navigate to `0_archive` and open the file `hfc_inputs_exercise.xlsm` and compare your work with the sheet `“constraints”`. 
+
+* logic
+
+The “logic” sheet specifies the variables to check for logical inconsistencies in survey variables. `ipachecklogic` checks for logic violations using logical statements as indicated in the assert column of the input sheet. Review the help file for `ipachecklogic` to understand what is required for `assert`, `if_condition` and the `keep` columns. 
+
+The scope of this exercise does not cover the `ipachecklogic` so you are free to exclude it from this exercise. You may also read the help file for `ipachecklogic` for examples of how to use this check. 
 
 * enumstats 
 
