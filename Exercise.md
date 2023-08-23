@@ -72,7 +72,7 @@ Navigate to the `2_dofiles` folder and open the `1_globals.do` file. This is whe
 
 - Run/Turn Off Specific Checks 
 
-Indicating the value "1" for each check. The value "1" indicates that the check will be run and will therefore be configured. To turn off a specific check, change the value of the corresponding global to 0. In this exercise, we will be running all the checks listed in this section. Therefore ensure that all the checks are activated as shown in the code below. 
+Indicating the value "1" for each check. The value "1" indicates that the check will be run and will therefore be configured. To turn off a specific check, change the value of the corresponding global to 0. In this exercise, we will be running all the checks listed in this section. However, we will be setting the HFCs section up first, so for now turn off the back check section by changing the value of the global run_bc to "0". We will re-activate this section when we are configuring the back checks. 
 
 ```Stata
 
@@ -89,6 +89,8 @@ Indicating the value "1" for each check. The value "1" indicates that the check 
 	gl run_dups		1	//  Check other Survey variables for duplicates
 	gl run_missing		1	//  Check variable missingness
 	gl run_outlier		1	//  Check numeric variables for outliers
+        gl run_constraints	1	//  Check numeric variables for constraint violations
+	gl run_logic		1	//  Check variables for logical violations
 	gl run_specify		1	//  Check for other specify values
 	gl run_comments		1	//  Collate and output field comments
 	gl run_textaudit	1	//  Check Survey duration using text audit data
@@ -97,7 +99,7 @@ Indicating the value "1" for each check. The value "1" indicates that the check 
 	gl run_enumdb		1	//  Create enumerator Dashboard
 	gl run_tracksurvey	1	//  Report on survey progress
 	gl run_trackbc 		1 	//  Report on Back check progress
-	gl run_bc		1 	//  Back Check comparison  
+	gl run_bc		0 	//  Back Check comparison  
 
 ```
 
