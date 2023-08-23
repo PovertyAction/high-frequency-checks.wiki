@@ -72,7 +72,7 @@ Navigate to the `2_dofiles` folder and open the `1_globals.do` file. This is whe
 
 - Run/Turn Off Specific Checks 
 
-Indicating the value "1" for each check. The value "1" indicates that the check will be run and will therefore be configured. To turn off a specific check, change the value of the corresponding global to 0. In this exercise, we will be running all the checks listed in this section. However, we will be setting the HFCs section up first, so for now turn off the back check section by changing the value of the global run_bc to "0". We will re-activate this section when we are configuring the back checks. 
+Indicating the value "1" for each check. The value "1" indicates that the check will be run and will therefore beconfigured. To turn off a specific check, change the value of the corresponding global to 0. In this exercise, we willbe running all the checks listed in this section. Therefore ensure that all the checks are activated as shown in the code below.
 
 ```Stata
 
@@ -99,7 +99,7 @@ Indicating the value "1" for each check. The value "1" indicates that the check 
 	gl run_enumdb		1	//  Create enumerator Dashboard
 	gl run_tracksurvey	1	//  Report on survey progress
 	gl run_trackbc 		1 	//  Report on Back check progress
-	gl run_bc		0 	//  Back Check comparison  
+	gl run_bc		1 	//  Back Check comparison  
 
 ```
 
